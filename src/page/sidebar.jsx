@@ -45,7 +45,7 @@ const Sidebar = () => {
         width: { xs: 200, sm: 200, md: 250 }, // Adjust width for different breakpoints
         height: "100vh", // Ensure it takes full height of the viewport
         background: `black`,
-        padding: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+        padding: { xs: 1, sm: 1, md: 1 }, // Responsive padding
         color: "white",
         display: "flex",
         flexDirection: "column",
@@ -57,7 +57,7 @@ const Sidebar = () => {
         sx={{
           display: "flex",
           alignItems: "start",
-          marginBottom: { xs: 1, sm: 1, md: 2 }, // Responsive margin
+          marginBottom: { xs: 2, sm: 2, md: 2 }, // Responsive margin
           justifyContent: "start",
           padding: { xs: 1, sm: 1, md: 2 }, // Responsive padding
         }}
@@ -72,48 +72,59 @@ const Sidebar = () => {
             borderRadius: 0,
           }} // Adjust size responsively
         />
-        {/* <Typography
-          variant="h4"
+      </Box>
+      <List sx={{ 
+        display: "flex",
+        flexDirection: "column",
+        flexGrow: 1,
+        padding: { xs: 1, sm: 1, md: 1 }, // Responsive padding
+      }}>
+        <ListItem 
           sx={{
-            color: "white",
-            fontSize: { xs: "1.5rem", sm: "1.5rem", md: "2rem" }, // Responsive font size
+            padding: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+            gap: "1.25rem",
+            "&:hover": { backgroundColor: "#10131c", cursor: "pointer" } 
           }}
         >
-          Athena
-        </Typography> */}
-      </Box>
-      <List sx={{ flexGrow: 1 }}>
-        <ListItem sx={{ "&:hover": { backgroundColor: "#10131c", cursor: "pointer" } }}>
-          <ListItemIcon>
+          <ListItemIcon sx={{ minWidth: "unset" }}>
             <img
               src={ChatIcon}
               alt="Example"
-              style={{ width: "22px", height: "22px" }}
+              style={{ width: "28px", height: "28px" }}
             />
           </ListItemIcon>
-          <ListItemText primary="Chat" />
+          <ListItemText primaryTypographyProps={{ fontSize: "1.25rem" }} primary="Chat" />
         </ListItem>
         <ListItem 
           onClick={openNewsMesh}
-          sx={{ "&:hover": { backgroundColor: "#10131c", cursor: "pointer" } }}
+          sx={{
+            padding: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+            gap: "1.25rem",
+            "&:hover": { backgroundColor: "#10131c", cursor: "pointer" } 
+          }}
         >
-          <ListItemIcon>
+          <ListItemIcon sx={{ minWidth: "unset" }}>
             <img
               src={NewsIcon}
               alt="Example"
-              style={{ width: "22px", height: "22px" }}
+              style={{ width: "28px", height: "26px" }}
             />
           </ListItemIcon>
-          <ListItemText primary="News Mesh" />
+          <ListItemText primaryTypographyProps={{ fontSize: "1.1rem" }} primary="News Meash" />
         </ListItem>
         <ListItem 
           onClick={openPortfolio}
-          sx={{ "&:hover": { backgroundColor: "#10131c", cursor: "pointer" } }}>
-          <ListItemIcon>
+          sx={{
+            padding: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+            gap: "1.25rem",
+            "&:hover": { backgroundColor: "#10131c", cursor: "pointer" } 
+          }}
+        >
+          <ListItemIcon sx={{ minWidth: "unset" }}>
             <img
               src={BusinessIcon}
               alt="Example"
-              style={{ width: "22px", height: "22px" }}
+              style={{ width: "28px", height: "28px" }}
             />
           </ListItemIcon>
           <ListItemText primary="Portfolio Insights" />
