@@ -1,0 +1,371 @@
+import React, { useContext, useEffect, useRef, useState } from 'react';
+import {
+  Box,
+  TextField,
+  Button,
+  Grid,
+  InputAdornment,
+  Typography,
+  Avatar,
+  Paper,
+} from "@mui/material";
+import SendIcon from "@mui/icons-material/Send";
+import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
+import axios from "axios";
+import LineChart from "./message_chart";
+import BouncingDotsLoader from "../components/LoaderDots";
+import ScrollToBottom from 'react-scroll-to-bottom';
+
+import { AuthContext } from '../context/GlobalContext';
+import { useAlert } from '../context/AlertContext';
+
+import { useAccount, useReadContract } from 'wagmi';
+import { formatUnits } from 'ethers';
+
+import tokenContract from '../utils/tokenContract';
+import checkUsageValidation from '../utils/checkUsageValidation';
+import { getSubscribedPlan } from "../utils/helper";
+
+import LightbulbIcon from "@mui/icons-material/Lightbulb";
+
+function Chat() {
+  const { network, walletAddress, usageCount, IncreaseUsageCount, setPlan } = useContext(AuthContext);
+  const showAlert = useAlert();
+
+  const initRef = useRef(false);
+  const [balance, setBalance] = useState(0);
+
+  const { data: contractData, isError: isContractError, isLoading: isContractLoading } = useReadContract({
+    abi: tokenContract.abi,
+    address: tokenContract.address,
+    functionName: 'balanceOf',
+    args: [walletAddress],
+  });
+
+  useEffect(() => {
+    if (contractData) {
+      setBalance(formatUnits(contractData, 18));
+    }
+  }, [contractData, isContractError, isContractLoading])
+
+  useEffect(() => {
+    if (balance > 0) {
+      const currentPackage = getSubscribedPlan(balance);
+      setPlan(currentPackage);
+    }
+  }, [balance])
+
+  const [loading, setLoading] = React.useState(false);
+  const [input, setInput] = React.useState("");
+  const [isDisabled, setDisabled] = React.useState(false);
+  const [showPrompts, setShowPrompts] = React.useState(true);
+
+  const [messages, setMessages] = React.useState([
+    {
+      id: 1,
+      text: "Hi there! I'm Athena your financial chatbot! I can answer your queries related to financial data as well as trending news regarding any cryptocurrency, stocks, or commodities. How may I help you?",
+      sender: "bot",
+    },
+  ]);
+
+  const messagesEndRef = React.useRef(null);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  React.useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
+  const handleSend = async (message) => {
+    if (message.trim() !== "") {
+      const usageValidation = checkUsageValidation(
+        usageCount, 
+        network, 
+        walletAddress,
+        balance);
+
+      if (!usageValidation.success) {
+        showAlert(usageValidation.error);
+        return;
+      }
+
+      const newUserMessage = {
+        id: messages.length + 1,
+        text: message,
+        sender: "user",
+      };
+
+      setMessages([...messages, newUserMessage]); // Add user's message to the chat
+      setShowPrompts(false); // Hide prompts when a message is sent
+
+      try {
+        setLoading(true); // Start loading
+        setDisabled(true);
+
+        // Construct the URL with the user's input as a query parameter
+        const apiUrl = import.meta.env.VITE_API_URL;
+        const response = await axios.get(
+          apiUrl,
+          {
+            params: { message: message },
+          }
+        );
+
+        // Assuming the server sends back a JSON object with a 'reply' key
+        const botMessage = {
+          id: messages.length + 2,
+          text: response.data.message,
+          times: response.data.data.times,
+          prices: response.data.data.prices,
+          ticker: response.data.data.ticker,
+          sender: "bot",
+        };
+
+        setMessages((currentMessages) => [...currentMessages, botMessage]); // Add bot's response to the chat
+
+        // Increase API usage acount
+        IncreaseUsageCount();
+      } catch (error) {
+        console.error("Error:", error);
+        const errorMessage = {
+          id: messages.length + 2,
+          text: "Error getting response from server.",
+          sender: "bot",
+        };
+        setMessages((currentMessages) => [...currentMessages, errorMessage]); // Show error message in the chat
+      } finally {
+        setLoading(false); // Stop loading
+        setDisabled(false)
+      }
+      setInput(""); // Clear the input field
+
+    }
+  };
+
+  const handleInputChange = (event) => {
+    setInput(event.target.value);
+  };
+
+  const handleKeyPress = (event) => {
+    if (event.key === "Enter") {
+      handleSend(input);
+    }
+  };
+
+  const handleSubmit = () => {
+    handleSend(input);
+  };
+
+  const handleSuggestedClick = (suggestion) => {
+    handleSend(suggestion); // Directly send the suggestion
+  };
+
+  const Message = ({ message }) => {
+    const isBot = message.sender === "bot";
+    const lines = message.text.split("\n");
+    const wordCounts = lines.map((line) => {
+      const words = line.trim().split(/\s+/);
+      return words.length;
+    });
+
+    return (
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: isBot ? "row" : "row",
+          alignItems: "start",
+          marginTop: { sm: 6 },
+          marginBottom: { xs: 1, sm: 2 },
+        }}
+      >
+        <Avatar
+          sx={{
+            bgcolor: "#666666",
+            width: { md: 40 },
+            height: { md: 40 },
+          }}
+        >
+          {isBot ? "A" : "Y"}
+        </Avatar>
+        <Paper
+          sx={{
+            p: { sm: 0 },
+            backgroundColor: "transparent",
+            boxShadow: "none",
+            textAlign: "left",
+            marginLeft: 2,
+            marginTop: wordCounts < 8 ? 0.5 : 0,
+          }}
+        >
+          {message.text.split("\n").map((line, index) => (
+            <React.Fragment key={index}>
+              <Typography
+                variant="body1"
+                component="span"
+                sx={{ fontWeight: isBot ? "normal" : "bold" }}
+              >
+                {line}
+              </Typography>
+              {index !== message.text.split("\n").length - 1 && <br />}
+            </React.Fragment>
+          ))}
+          {isBot && message.times && message.prices && (
+            <LineChart
+              timeData={message.times}
+              priceData={message.prices}
+              ticker={message.ticker}
+            />
+          )}
+        </Paper>
+      </Box>
+    );
+  };
+
+  return (
+    <Box
+      className="rounded-3xl "
+      sx={{
+        position: "relative",
+        height: { xs: "70vh", md: "75vh" },
+        width: { xs: "90vw", md: "70vw", lg: "60vw" },
+        maxWidth: "1200px",
+        maxHeight: "800px",
+        display: "flex",
+        flexDirection: "column",
+        bgcolor: "grey.200",
+        backgroundColor: "#FEFAF4",
+        margin: "auto",
+        padding: { xs: 1, sm: 2 },
+      }}
+    >
+      <Box sx={{ flexGrow: 1, overflow: "auto", p: { xs: 1, sm: 2 } }}>
+        <ScrollToBottom>
+          {messages.map((message) => (
+            <Message key={message.id} message={message} />
+          ))}
+
+          {loading && (
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                marginBottom: { xs: 1, sm: 2 },
+              }}
+            >
+              <Avatar
+                sx={{
+                  bgcolor: "#666666",
+                  width: { md: 40 },
+                  height: { md: 40 },
+                }}
+              >
+                A
+              </Avatar>
+              <Paper
+                sx={{
+                  p: { xs: 1, sm: 2 },
+                  backgroundColor: "transparent",
+                  boxShadow: "none",
+                  textAlign: "left",
+                  marginLeft: 2,
+                }}
+              >
+                <BouncingDotsLoader />
+              </Paper>
+            </Box>
+          )}
+          <div ref={messagesEndRef} />
+        </ScrollToBottom>
+      </Box>
+
+      {/* Suggested Prompts */}
+      {!loading && showPrompts && (
+        <Box
+          sx={{
+            p: { xs: 1, sm: 2 },
+            backgroundColor: "transparent",
+          }}
+        >
+          <Grid container spacing={1} justifyContent="center">
+            {[
+              "Is this a good time to buy BTC?",
+              "What effect will the BTC etf have on the crypto markets.",
+              "Difference between Tron and Ethereum?",
+              "How was Cardano created?",
+              "Is Tesla stock a good buy?",
+            ].map((suggestion, index) => (
+              <Grid item key={index}>
+                <Button
+                  variant="none"
+                  startIcon={<LightbulbIcon />}
+                  onClick={() => handleSuggestedClick(suggestion)}
+                  sx={{
+                    textTransform: "none",
+                    borderRadius: "12px",
+                    margin: "0 5px",
+                    padding: "20px",
+                    color: "gray",
+                    background: "#dfdfec",
+                  }}
+                >
+                  {suggestion}
+                </Button>
+              </Grid>
+            ))}
+          </Grid>
+        </Box>
+      )}
+
+      <Box sx={{ p: { xs: 1, sm: 2 }, backgroundColor: "transparent" }}>
+        <Grid container spacing={2} alignItems="flex-end">
+          <Grid item xs={12}>
+
+            <TextField
+              fullWidth
+              size="large"
+              placeholder="Ask Athena!"
+              variant="outlined"
+              value={input}
+              className="rounded-2xl"
+              disabled={isDisabled}
+              onChange={handleInputChange}
+              onKeyPress={handleKeyPress}
+              InputProps={{
+                sx: {
+                  borderRadius: "50px", // Make the TextField completely rounded
+                  bgcolor: "transparent",
+                },
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <Button
+                      variant="contained"
+                      onClick={handleSubmit}
+                      sx={{
+                        minWidth: 0,
+                        width: 25,
+                        height: 25,
+                        borderRadius: "50%",
+                        backgroundColor: "#2d3748",
+                        padding: "5px",
+                        "&:hover": {
+                          backgroundColor: "gray.700",
+                        },
+                      }}
+                    >
+                      <ArrowUpwardIcon sx={{ fontSize: "1.25rem" }} />
+                    </Button>
+                  </InputAdornment>
+                ),
+              }}
+            />
+
+          </Grid>
+        </Grid>
+      </Box>
+    </Box>
+  );
+};
+
+export default Chat;
