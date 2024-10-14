@@ -14,7 +14,7 @@ import {
 import ChatIcon from "../assets/dh.png";
 // import BusinessIcon from "@mui/icons-material/Business";ask
 import BusinessIcon from "../assets/briefcase.png";
-import Galaxy from "../assets/gallaxy.png";
+import Galaxy from "../assets/sidebar-back-galaxy.png";
 
 // import NewsIcon from "@mui/icons-material/Article";
 import NewsIcon from "../assets/newspaper.png";
@@ -44,13 +44,14 @@ const Sidebar = () => {
       sx={{
         width: { xs: 200, sm: 200, md: 250 }, // Adjust width for different breakpoints
         height: "100vh", // Ensure it takes full height of the viewport
-        background: `black`,
+        background: `#03081D`,
         padding: { xs: 1, sm: 1, md: 1 }, // Responsive padding
         color: "white",
         display: "flex",
         flexDirection: "column",
         zIndex: "10000",
         position: "relative",
+        overflow: "hidden"
       }}
     >
       <Box
@@ -78,11 +79,13 @@ const Sidebar = () => {
         flexDirection: "column",
         flexGrow: 1,
         padding: { xs: 1, sm: 1, md: 1 }, // Responsive padding
+        gap: 1,
       }}>
         <ListItem 
           sx={{
-            padding: { xs: 1, sm: 1, md: 2 }, // Responsive padding
-            gap: "1.25rem",
+            paddingLeft: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+            paddingRight: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+            gap: "1rem",
             "&:hover": { backgroundColor: "#10131c", cursor: "pointer" } 
           }}
         >
@@ -90,16 +93,17 @@ const Sidebar = () => {
             <img
               src={ChatIcon}
               alt="Example"
-              style={{ width: "28px", height: "28px" }}
+              style={{ width: "24px", height: "24px" }}
             />
           </ListItemIcon>
-          <ListItemText primaryTypographyProps={{ fontSize: "1.25rem" }} primary="Chat" />
+          <ListItemText primaryTypographyProps={{ fontSize: "1.2rem" }} primary="Chat" />
         </ListItem>
         <ListItem 
           onClick={openNewsMesh}
           sx={{
-            padding: { xs: 1, sm: 1, md: 2 }, // Responsive padding
-            gap: "1.25rem",
+            paddingLeft: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+            paddingRight: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+            gap: "1rem",
             "&:hover": { backgroundColor: "#10131c", cursor: "pointer" } 
           }}
         >
@@ -107,16 +111,17 @@ const Sidebar = () => {
             <img
               src={NewsIcon}
               alt="Example"
-              style={{ width: "28px", height: "26px" }}
+              style={{ width: "24px", height: "24px" }}
             />
           </ListItemIcon>
-          <ListItemText primaryTypographyProps={{ fontSize: "1.1rem" }} primary="News Meash" />
+          <ListItemText primaryTypographyProps={{ fontSize: "1.2rem" }} primary="News Meash" />
         </ListItem>
         <ListItem 
           onClick={openPortfolio}
           sx={{
-            padding: { xs: 1, sm: 1, md: 2 }, // Responsive padding
-            gap: "1.25rem",
+            paddingLeft: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+            paddingRight: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+            gap: "1rem",
             "&:hover": { backgroundColor: "#10131c", cursor: "pointer" } 
           }}
         >
@@ -124,33 +129,48 @@ const Sidebar = () => {
             <img
               src={BusinessIcon}
               alt="Example"
-              style={{ width: "28px", height: "28px" }}
+              style={{ width: "24px", height: "24px" }}
             />
           </ListItemIcon>
-          <ListItemText primary="Portfolio Insights" />
+          <ListItemText primaryTypographyProps={{ fontSize: "1.1rem" }} primary="Portfolio Insights" />
         </ListItem>
       </List>
-      <List>
+      <List sx={{
+          padding: { xs: 1, sm: 1, md: 1 }, // Responsive padding
+        }}
+      >
+        <ListItem 
+          sx={{
+            paddingLeft: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+            paddingRight: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+            gap: "1rem",
+            "&:hover": { backgroundColor: "#10131c", cursor: "pointer" } 
+          }}
+        >
+          <ListItemIcon sx={{ minWidth: "unset" }}>
+            <SettingsIcon sx={{ color: "white" }} />
+          </ListItemIcon>
+          <ListItemText primaryTypographyProps={{ fontSize: "1.2rem" }} primary="Settings" />
+        </ListItem>
+      </List>
+      <Box 
+        style={{
+          width: "60vh",
+          height: "auto",
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+        }}
+      >
         <img
           src={Galaxy} // Replace with your image path
           alt="Bottom Image"
           style={{
             width: "100%",
             height: "auto",
-            position: "absolute",
-            bottom: 0,
-            left: 0,
-            borderRadius: "20px", // Adjust the radius as needed
-            boxShadow: "0 4px 8px rgba(0, 1, 1, 1.5)", // Add a soft shadow
           }}
         />
-        <ListItem button sx={{ "&:hover": { backgroundColor: "#10131c" } }}>
-          <ListItemIcon>
-            <SettingsIcon sx={{ color: "white" }} />
-          </ListItemIcon>
-          <ListItemText primary="Settings" />
-        </ListItem>
-      </List>
+      </Box>
     </Box>
   );
 
