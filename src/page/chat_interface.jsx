@@ -27,8 +27,11 @@ import checkUsageValidation from '../utils/checkUsageValidation';
 import { getSubscribedPlan } from "../utils/helper";
 
 import LightbulbIcon from "@mui/icons-material/Lightbulb";
+import ConnectWalletButton from "./wallet";
 
 function Chat() {
+  const { handleWalletConnect, setUsageCount } = useContext(AuthContext);
+
   const { network, walletAddress, usageCount, IncreaseUsageCount, setPlan } = useContext(AuthContext);
   const showAlert = useAlert();
 
@@ -224,145 +227,159 @@ function Chat() {
   };
 
   return (
-    <Box
-      className="rounded-3xl "
-      sx={{
-        position: "relative",
-        height: { xs: "70vh", md: "75vh" },
-        width: { xs: "90vw", md: "70vw", lg: "60vw" },
-        maxWidth: "1200px",
-        maxHeight: "800px",
-        display: "flex",
-        flexDirection: "column",
-        bgcolor: "grey.200",
-        backgroundColor: "#FEFAF4",
-        margin: "auto",
-        padding: { xs: 1, sm: 2 },
-      }}
-    >
-      <Box sx={{ flexGrow: 1, overflow: "auto", p: { xs: 1, sm: 2 } }}>
-        <ScrollToBottom>
-          {messages.map((message) => (
-            <Message key={message.id} message={message} />
-          ))}
-
-          {loading && (
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                marginBottom: { xs: 1, sm: 2 },
-              }}
-            >
-              <Avatar
-                sx={{
-                  bgcolor: "#666666",
-                  width: { md: 40 },
-                  height: { md: 40 },
-                }}
-              >
-                A
-              </Avatar>
-              <Paper
-                sx={{
-                  p: { xs: 1, sm: 2 },
-                  backgroundColor: "transparent",
-                  boxShadow: "none",
-                  textAlign: "left",
-                  marginLeft: 2,
-                }}
-              >
-                <BouncingDotsLoader />
-              </Paper>
-            </Box>
-          )}
-          <div ref={messagesEndRef} />
-        </ScrollToBottom>
+    <Box sx={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "flex-end",
+          marginBottom: { xs: 1, sm: 2, md: 2 }
+        }}
+      >
+        <ConnectWalletButton handleWalletConnect={handleWalletConnect} />
       </Box>
-
-      {/* Suggested Prompts */}
-      {!loading && showPrompts && (
+      <Box sx={{ height: "100%" }}>
         <Box
+          className="rounded-3xl"
           sx={{
-            p: { xs: 1, sm: 2 },
-            backgroundColor: "transparent",
+            position: "relative",
+            height: "100%",
+            width: { xs: "90vw", md: "60vw", lg: "60vw" },
+            maxWidth: "1200px",
+            // maxHeight: "800px",
+            display: "flex",
+            flexDirection: "column",
+            bgcolor: "grey.200",
+            backgroundColor: "#FEFAF4",
+            marginLeft: "auto",
+            marginRight: "auto",
+            padding: { xs: 1, sm: 2 },
           }}
         >
-          <Grid container spacing={1} justifyContent="center">
-            {[
-              "Is this a good time to buy BTC?",
-              "What effect will the BTC etf have on the crypto markets.",
-              "Difference between Tron and Ethereum?",
-              "How was Cardano created?",
-              "Is Tesla stock a good buy?",
-            ].map((suggestion, index) => (
-              <Grid item key={index}>
-                <Button
-                  variant="none"
-                  startIcon={<LightbulbIcon />}
-                  onClick={() => handleSuggestedClick(suggestion)}
+          <Box sx={{ flexGrow: 1, overflow: "auto", p: { xs: 1, sm: 2 } }}>
+            <ScrollToBottom>
+              {messages.map((message) => (
+                <Message key={message.id} message={message} />
+              ))}
+
+              {loading && (
+                <Box
                   sx={{
-                    textTransform: "none",
-                    borderRadius: "12px",
-                    margin: "0 5px",
-                    padding: "20px",
-                    color: "gray",
-                    background: "#dfdfec",
+                    display: "flex",
+                    alignItems: "center",
+                    marginBottom: { xs: 1, sm: 2 },
                   }}
                 >
-                  {suggestion}
-                </Button>
-              </Grid>
-            ))}
-          </Grid>
-        </Box>
-      )}
+                  <Avatar
+                    sx={{
+                      bgcolor: "#666666",
+                      width: { md: 40 },
+                      height: { md: 40 },
+                    }}
+                  >
+                    A
+                  </Avatar>
+                  <Paper
+                    sx={{
+                      p: { xs: 1, sm: 2 },
+                      backgroundColor: "transparent",
+                      boxShadow: "none",
+                      textAlign: "left",
+                      marginLeft: 2,
+                    }}
+                  >
+                    <BouncingDotsLoader />
+                  </Paper>
+                </Box>
+              )}
+              <div ref={messagesEndRef} />
+            </ScrollToBottom>
+          </Box>
 
-      <Box sx={{ p: { xs: 1, sm: 2 }, backgroundColor: "transparent" }}>
-        <Grid container spacing={2} alignItems="flex-end">
-          <Grid item xs={12}>
-
-            <TextField
-              fullWidth
-              size="large"
-              placeholder="Ask Athena!"
-              variant="outlined"
-              value={input}
-              className="rounded-2xl"
-              disabled={isDisabled}
-              onChange={handleInputChange}
-              onKeyPress={handleKeyPress}
-              InputProps={{
-                sx: {
-                  borderRadius: "50px", // Make the TextField completely rounded
-                  bgcolor: "transparent",
-                },
-                endAdornment: (
-                  <InputAdornment position="end">
+          {/* Suggested Prompts */}
+          {!loading && showPrompts && (
+            <Box
+              sx={{
+                p: { xs: 1, sm: 2 },
+                backgroundColor: "transparent",
+              }}
+            >
+              <Grid container spacing={1} justifyContent="center">
+                {[
+                  "Is this a good time to buy BTC?",
+                  "What effect will the BTC etf have on the crypto markets.",
+                  "Difference between Tron and Ethereum?",
+                  "How was Cardano created?",
+                  "Is Tesla stock a good buy?",
+                ].map((suggestion, index) => (
+                  <Grid item key={index}>
                     <Button
-                      variant="contained"
-                      onClick={handleSubmit}
+                      variant="none"
+                      startIcon={<LightbulbIcon />}
+                      onClick={() => handleSuggestedClick(suggestion)}
                       sx={{
-                        minWidth: 0,
-                        width: 25,
-                        height: 25,
-                        borderRadius: "50%",
-                        backgroundColor: "#2d3748",
-                        padding: "5px",
-                        "&:hover": {
-                          backgroundColor: "gray.700",
-                        },
+                        textTransform: "none",
+                        borderRadius: "12px",
+                        margin: "0 5px",
+                        padding: "20px",
+                        color: "gray",
+                        background: "#dfdfec",
                       }}
                     >
-                      <ArrowUpwardIcon sx={{ fontSize: "1.25rem" }} />
+                      {suggestion}
                     </Button>
-                  </InputAdornment>
-                ),
-              }}
-            />
+                  </Grid>
+                ))}
+              </Grid>
+            </Box>
+          )}
 
-          </Grid>
-        </Grid>
+          <Box sx={{ p: { xs: 1, sm: 2 }, backgroundColor: "transparent" }}>
+            <Grid container spacing={2} alignItems="flex-end">
+              <Grid item xs={12}>
+
+                <TextField
+                  fullWidth
+                  size="large"
+                  placeholder="Ask Athena!"
+                  variant="outlined"
+                  value={input}
+                  className="rounded-2xl"
+                  disabled={isDisabled}
+                  onChange={handleInputChange}
+                  onKeyPress={handleKeyPress}
+                  InputProps={{
+                    sx: {
+                      borderRadius: "50px", // Make the TextField completely rounded
+                      bgcolor: "transparent",
+                    },
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <Button
+                          variant="contained"
+                          onClick={handleSubmit}
+                          sx={{
+                            minWidth: 0,
+                            width: 25,
+                            height: 25,
+                            borderRadius: "50%",
+                            backgroundColor: "#2d3748",
+                            padding: "5px",
+                            "&:hover": {
+                              backgroundColor: "gray.700",
+                            },
+                          }}
+                        >
+                          <ArrowUpwardIcon sx={{ fontSize: "1.25rem" }} />
+                        </Button>
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+
+              </Grid>
+            </Grid>
+          </Box>
+        </Box>
       </Box>
     </Box>
   );

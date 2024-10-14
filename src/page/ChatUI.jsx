@@ -9,7 +9,7 @@ import { getFormattedDateStr } from "../utils/helper";
 import { AuthContext } from '../context/GlobalContext';
 
 const ChatUI = () => {
-  const { handleWalletConnect, setUsageCount } = useContext(AuthContext);
+  const { setUsageCount } = useContext(AuthContext);
 
   const initRef = useRef(false);
 
@@ -34,7 +34,6 @@ const ChatUI = () => {
 
   return (
     <Box sx={{ display: "flex", height: "100vh" }} className="font-custom relative">
-
       <Sidebar />
 
       <Box
@@ -44,27 +43,14 @@ const ChatUI = () => {
           position: { xs: "initial", md: "relative" },
           flexDirection: "column",
           width: "100%",
-          padding: 2,
+          padding: { xs: 2, sm: 2, md: 4 }
         }}
       >
-
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "flex-end",
-            width: { xs: "100%", sm: "98%", md: "98%", lg: "88%", xl: "86%" },
-            paddingRight: { xs: 1, sm: 2 },
-          }}
-        >
-          <ConnectWalletButton handleWalletConnect={handleWalletConnect} />
-        </Box>
-
         <Box
           sx={{
             display: "flex",
             justifyContent: "center",
             flexGrow: 1,
-            paddingRight: { xs: 1, sm: 2 },
           }}
         >
           <Chat />
@@ -73,7 +59,6 @@ const ChatUI = () => {
       </Box>
 
       <ExtraPanel />
-
     </Box>
   );
 };

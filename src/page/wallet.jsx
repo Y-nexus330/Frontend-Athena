@@ -1,6 +1,6 @@
 import React, { useContext, useEffect } from "react";
 import { Button } from "@mui/material";
-import walletIcon from "../assets/wall.png";
+import walletIcon from "../assets/wallet.png";
 
 import { useAccount } from "wagmi";
 import { ConnectButton } from '@rainbow-me/rainbowkit';
@@ -61,21 +61,22 @@ const ConnectWalletButton = ({ handleWalletConnect }) => {
                   <img
                     src={walletIcon}
                     alt="Example"
-                    style={{ width: "22px", height: "22px" }}
+                    style={{ width: "22px", height: "22px", opacity: "80%" }}
                   />
                 }
                 variant="outlined"
                 color="primary"
                 sx={{
-                  borderRadius: "50px",
-                  borderColor: "black",
+                  borderRadius: "8px",
+                  borderColor: `rgba(0,0,0,0.4)`,
                   borderWidth: "2px",
                   color: "black",
                   backgroundColor: "transparent",
                   textTransform: "none",
                   fontWeight: "bold",
                   "&:hover": {
-                    borderColor: "black",
+                    borderColor: `rgba(0,0,0,0.4)`,
+                    borderWidth: "2px",
                   },
                 }}
               >
