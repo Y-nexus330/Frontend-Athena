@@ -2,7 +2,7 @@ import { createTheme } from "@mui/material/styles";
 
 const theme = createTheme({
   typography: {
-    fontFamily: ["Manrope"].join(","),
+    fontFamily: ["DM Sans"].join(","),
     subtitle1: {
       fontSize: 14,
       lineHeight: "20px",

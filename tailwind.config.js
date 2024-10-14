@@ -5,7 +5,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        custom: ["Manrope", "sans-serif"],
+        custom: ["DM Sans", "sans-serif"],
       },
     },
   },
