@@ -28,6 +28,7 @@ import { getSubscribedPlan } from "../utils/helper";
 
 import LightbulbIcon from "@mui/icons-material/Lightbulb";
 import ConnectWalletButton from "./wallet";
+import ArrowIcon from "../assets/arrow.png";
 
 function Chat() {
   const { handleWalletConnect, setUsageCount } = useContext(AuthContext);
@@ -336,7 +337,6 @@ function Chat() {
           <Box sx={{ p: { xs: 1, sm: 2 }, backgroundColor: "transparent" }}>
             <Grid container spacing={2} alignItems="flex-end">
               <Grid item xs={12}>
-
                 <TextField
                   fullWidth
                   size="large"
@@ -354,23 +354,20 @@ function Chat() {
                     },
                     endAdornment: (
                       <InputAdornment position="end">
-                        <Button
-                          variant="contained"
+                        <Box
                           onClick={handleSubmit}
                           sx={{
-                            minWidth: 0,
-                            width: 25,
-                            height: 25,
-                            borderRadius: "50%",
-                            backgroundColor: "#2d3748",
-                            padding: "5px",
                             "&:hover": {
-                              backgroundColor: "gray.700",
-                            },
+                              cursor: "pointer"
+                            }
                           }}
                         >
-                          <ArrowUpwardIcon sx={{ fontSize: "1.25rem" }} />
-                        </Button>
+                          <img
+                            src={ArrowIcon}
+                            alt="arrow"
+                            style={{ width: "32px", height: "32px" }}
+                          />
+                        </Box>
                       </InputAdornment>
                     ),
                   }}
