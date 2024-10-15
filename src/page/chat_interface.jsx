@@ -282,8 +282,8 @@ function Chat() {
               justifyContent: "space-between",
               backgroundColor: darkMode ? "#030718" : "#FEFAF4",
           }}>
-            <Box sx={{ height: "100%", flexGrow: 1, overflow: "auto", p: { xs: 1, sm: 2 } }}>
-              <ScrollToBottom>
+            <Box sx={{ height: "100%", flexGrow: 1, overflowY: "auto", p: { xs: 1, sm: 2 } }}>
+              <ScrollToBottom sx={{ overflowX: "hidden" }}>
                 {messages.map((message) => (
                   <Message key={message.id} message={message} />
                 ))}
