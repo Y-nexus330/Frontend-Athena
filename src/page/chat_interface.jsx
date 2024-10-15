@@ -336,7 +336,7 @@ function Chat() {
                     "How was Cardano created?",
                     "Is Tesla stock a good buy?",
                   ].map((suggestion, index) => (
-                    <Grid item key={index} xs={6}>
+                    <Grid item key={index} xs={12} sx={6}>
                       <Box                        
                         onClick={() => handleSuggestedClick(suggestion)}
                         sx={{

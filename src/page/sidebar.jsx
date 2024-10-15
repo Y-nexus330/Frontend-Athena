@@ -277,7 +277,7 @@ const Sidebar = () => {
           position: "fixed",
           top: 10,
           left: 10,
-          color: "black",
+          color: darkMode ? "white" : "black",
         }}
         onClick={toggleDrawer(true)}
       >

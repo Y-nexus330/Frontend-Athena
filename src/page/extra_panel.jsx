@@ -13,7 +13,11 @@ import Slide from '@mui/material/Slide';
 import NewsMesh from "./news_mesh";
 import Portfolio from "./portfolio";
 
+import { useDarkMode } from "../context/DarkModeContext";
+
 const ExtraPanel = () => {
+  const { darkMode } = useDarkMode();
+
   const { openPanel, setOpenPanel, setSideBarOpen } = React.useContext(AuthContext);
   const containerRef = React.useRef(null);
 
@@ -45,7 +49,7 @@ const ExtraPanel = () => {
               left: { xs: '5vw', md: 30 },
               right: { xs: '5vw', md: 'unset' },
               transform: "translate(0, -50%)",
-              background: "#F2EFEA !important",
+              background: darkMode ? "#1B2242" : "#F2EFEA",
               borderRadius: "20px",
               animation: "slide 0.5s ease-in-out",
             }
@@ -71,6 +75,7 @@ const ExtraPanel = () => {
               <Box 
                 onClick={closePanel} 
                 sx={{
+                  filter: darkMode ? "invert(1)" : "unset",
                   "&:hover": {
                     cursor: "pointer",
                   }

@@ -293,9 +293,10 @@ const NewsMesh = () => {
               }}
             >
               <Paper
-                sx={{
+                sx={{                  
                   p: { xs: 1, sm: 2 },
                   backgroundColor: "transparent",
+                  backgroundImage: "unset",
                   boxShadow: "none",
                   textAlign: "left",
                   marginLeft: 2,
