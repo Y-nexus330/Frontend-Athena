@@ -9,23 +9,25 @@ import {
   Avatar,
   IconButton,
   Drawer,
+  Switch
 } from "@mui/material";
-// import ChatIcon from "@mui/icons-material/Chat";
 import ChatIcon from "../assets/dh.png";
-// import BusinessIcon from "@mui/icons-material/Business";ask
 import BusinessIcon from "../assets/briefcase.png";
 import Galaxy from "../assets/sidebar-back-galaxy.png";
 
-// import NewsIcon from "@mui/icons-material/Article";
 import NewsIcon from "../assets/newspaper.png";
 import SettingsIcon from "@mui/icons-material/Settings";
 import MenuIcon from "@mui/icons-material/Menu";
 import logo from "../assets/athena-dapp-logo.png";
+import IOSSwitch from "../components/switch";
 
 import { AuthContext } from '../context/GlobalContext';
 
 const Sidebar = () => {
   const { openPanel, setOpenPanel, sideBarOpen, setSideBarOpen } = React.useContext(AuthContext);
+
+  const [openSetting, setOpenSetting] = React.useState(false);
+  const [darkMode, setDarkMode] = React.useState(false);
 
   const toggleDrawer = (open) => () => {
     setSideBarOpen(open);
@@ -38,6 +40,15 @@ const Sidebar = () => {
   const openPortfolio = () => {
     setOpenPanel('portfolio');
   }
+
+  const switchOpenSetting = () => {
+    setOpenSetting(!openSetting);
+  }
+
+  const switchDarkMode = () => {
+    console.log(darkMode);
+    setDarkMode(!darkMode);
+  }   
 
   const sidebarContent = (
     <Box
@@ -83,6 +94,7 @@ const Sidebar = () => {
       }}>
         <ListItem 
           sx={{
+            borderRadius: 1,
             paddingLeft: { xs: 1, sm: 1, md: 2 }, // Responsive padding
             paddingRight: { xs: 1, sm: 1, md: 2 }, // Responsive padding
             gap: "1rem",
@@ -93,14 +105,15 @@ const Sidebar = () => {
             <img
               src={ChatIcon}
               alt="Example"
-              style={{ width: "24px", height: "24px" }}
+              style={{ width: "20px", height: "20px" }}
             />
           </ListItemIcon>
-          <ListItemText primaryTypographyProps={{ fontSize: "1.2rem" }} primary="Chat" />
+          <ListItemText primaryTypographyProps={{ fontSize: "1rem" }} primary="Chat" />
         </ListItem>
         <ListItem 
           onClick={openNewsMesh}
           sx={{
+            borderRadius: 1,
             paddingLeft: { xs: 1, sm: 1, md: 2 }, // Responsive padding
             paddingRight: { xs: 1, sm: 1, md: 2 }, // Responsive padding
             gap: "1rem",
@@ -110,15 +123,16 @@ const Sidebar = () => {
           <ListItemIcon sx={{ minWidth: "unset" }}>
             <img
               src={NewsIcon}
-              alt="Example"
-              style={{ width: "24px", height: "24px" }}
+              alt="news"
+              style={{ width: "20px", height: "20px" }}
             />
           </ListItemIcon>
-          <ListItemText primaryTypographyProps={{ fontSize: "1.2rem" }} primary="News Meash" />
+          <ListItemText primaryTypographyProps={{ fontSize: "1rem" }} primary="News Meash" />
         </ListItem>
         <ListItem 
           onClick={openPortfolio}
           sx={{
+            borderRadius: 1,
             paddingLeft: { xs: 1, sm: 1, md: 2 }, // Responsive padding
             paddingRight: { xs: 1, sm: 1, md: 2 }, // Responsive padding
             gap: "1rem",
@@ -128,30 +142,112 @@ const Sidebar = () => {
           <ListItemIcon sx={{ minWidth: "unset" }}>
             <img
               src={BusinessIcon}
-              alt="Example"
-              style={{ width: "24px", height: "24px" }}
+              alt="portfolio"
+              style={{ width: "20px", height: "20px" }}
             />
           </ListItemIcon>
-          <ListItemText primaryTypographyProps={{ fontSize: "1.1rem" }} primary="Portfolio Insights" />
+          <ListItemText primaryTypographyProps={{ fontSize: "1rem" }} primary="Portfolio Insights" />
         </ListItem>
       </List>
       <List sx={{
+          position: "relative",
+          zIndex: "10001",
           padding: { xs: 1, sm: 1, md: 1 }, // Responsive padding
         }}
       >
         <ListItem 
+          onClick={switchOpenSetting}
           sx={{
+            borderRadius: 1,
             paddingLeft: { xs: 1, sm: 1, md: 2 }, // Responsive padding
             paddingRight: { xs: 1, sm: 1, md: 2 }, // Responsive padding
             gap: "1rem",
-            "&:hover": { backgroundColor: "#10131c", cursor: "pointer" } 
+            "&:hover": { cursor: "pointer" } 
           }}
         >
           <ListItemIcon sx={{ minWidth: "unset" }}>
-            <SettingsIcon sx={{ color: "white" }} />
+            <SettingsIcon sx={{ color: "white", width: "20px", height: "20px" }} />
           </ListItemIcon>
-          <ListItemText primaryTypographyProps={{ fontSize: "1.2rem" }} primary="Settings" />
+          <ListItemText primaryTypographyProps={{ fontSize: "1rem" }} primary="Settings" />
         </ListItem>
+        { openSetting && <Box
+          sx={{
+            position: "absolute",
+            zIndex: "10005",
+            bottom: "60px",
+            left: 0,
+            right: "8px",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            alignItems: "center",
+            borderRadius: "12px",
+            margin: "0 5px",
+            padding: "16px",
+            color: "#fff",
+            background: "#030718",
+            gap: "0px",
+          }}
+        >
+          <Box sx={{
+            padding: 1,
+            borderRadius: 1,
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: "12px",
+            width: "100%",            
+          }}>
+            <Typography
+              variant="subtitle1"
+              sx={{ 
+                textAlign: "left",
+              }}
+            >
+              { `Dark Mode` }
+            </Typography>
+            <IOSSwitch sx={{ m: 1 }} onChange={switchDarkMode} />
+          </Box>
+          <Box sx={{
+            padding: 1,
+            borderRadius: 1,
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "flex-start",
+            gap: "12px",
+            width: "100%",
+            "&:hover": { backgroundColor: "#10131c", cursor: "pointer" }
+          }}>
+            <Typography
+              variant="subtitle1"
+              sx={{ 
+                textAlign: "left",
+              }}
+            >
+              { `Documentation` }
+            </Typography>
+          </Box>
+          <Box sx={{
+            padding: 1,
+            borderRadius: 1,
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "flex-start",
+            gap: "12px",
+            width: "100%",
+            "&:hover": { backgroundColor: "#10131c", cursor: "pointer" }
+          }}>
+            <Typography
+              variant="subtitle1"
+              sx={{ 
+                textAlign: "left",
+              }}
+            >
+              { `Buy Athena Tokens` }
+            </Typography>
+          </Box>
+        </Box> }
       </List>
       <Box 
         style={{

@@ -2,7 +2,6 @@ import React, { useContext, useEffect, useState, useRef } from 'react';
 import { Box } from "@mui/material";
 import Sidebar from "./sidebar";
 import ExtraPanel from './extra_panel';
-import ConnectWalletButton from "./wallet";
 import Chat from "./chat_interface";
 
 import { getFormattedDateStr } from "../utils/helper";
@@ -11,26 +10,26 @@ import { AuthContext } from '../context/GlobalContext';
 const ChatUI = () => {
   const { setUsageCount } = useContext(AuthContext);
 
-  const initRef = useRef(false);
+  // const initRef = useRef(false);
 
-  useEffect(() => {
-    if (!initRef.current) {
-      initRef.current = true;
-      const localUsageCount = localStorage.getItem('usage');
+  // useEffect(() => {
+  //   if (!initRef.current) {
+  //     initRef.current = true;
+  //     const localUsageCount = localStorage.getItem('usage');
 
-      if (localUsageCount) {
-        const storageUsage = JSON.parse(localUsageCount);
-        setUsageCount(parseInt(storageUsage.count));
-      } else {
-        const formattedDateStr = getFormattedDateStr();
-        localStorage.setItem('usage', JSON.stringify({
-          date: formattedDateStr,
-          count: 0,
-        }));
-        setUsageCount(0);
-      }
-    }
-  }, [])
+  //     if (localUsageCount) {
+  //       const storageUsage = JSON.parse(localUsageCount);
+  //       setUsageCount(parseInt(storageUsage.count));
+  //     } else {
+  //       const formattedDateStr = getFormattedDateStr();
+  //       localStorage.setItem('usage', JSON.stringify({
+  //         date: formattedDateStr,
+  //         count: 0,
+  //       }));
+  //       setUsageCount(0);
+  //     }
+  //   }
+  // }, [])
 
   return (
     <Box sx={{ display: "flex", height: "100vh" }} className="font-custom relative">

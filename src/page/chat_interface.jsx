@@ -31,7 +31,7 @@ import ConnectWalletButton from "./wallet";
 import ArrowIcon from "../assets/arrow.png";
 
 function Chat() {
-  const { handleWalletConnect, setUsageCount } = useContext(AuthContext);
+  const { handleWalletConnect } = useContext(AuthContext);
 
   const { network, walletAddress, usageCount, IncreaseUsageCount, setPlan } = useContext(AuthContext);
   const showAlert = useAlert();

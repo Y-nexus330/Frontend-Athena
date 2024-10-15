@@ -38,7 +38,7 @@ const ConnectWalletButton = ({ handleWalletConnect }) => {
       }) => {
         // Note: If your app doesn't use authentication, you
         // can remove all 'authenticationStatus' checks
-        const ready = mounted ;
+        const ready = mounted;
         const connected = ready && account && chain 
 
         return (
