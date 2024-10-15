@@ -22,12 +22,13 @@ import logo from "../assets/athena-dapp-logo.png";
 import IOSSwitch from "../components/switch";
 
 import { AuthContext } from '../context/GlobalContext';
+import { useDarkMode } from "../context/DarkModeContext";
 
 const Sidebar = () => {
+  const { darkMode, toggleDarkMode } = useDarkMode();
   const { openPanel, setOpenPanel, sideBarOpen, setSideBarOpen } = React.useContext(AuthContext);
 
   const [openSetting, setOpenSetting] = React.useState(false);
-  const [darkMode, setDarkMode] = React.useState(false);
 
   const toggleDrawer = (open) => () => {
     setSideBarOpen(open);
@@ -46,8 +47,7 @@ const Sidebar = () => {
   }
 
   const switchDarkMode = () => {
-    console.log(darkMode);
-    setDarkMode(!darkMode);
+    toggleDarkMode();
   }   
 
   const sidebarContent = (

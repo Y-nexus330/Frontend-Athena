@@ -28,6 +28,8 @@ import {
   QueryClient,
 } from "@tanstack/react-query";
 
+import { DarkModeProvider } from "./context/DarkModeContext";
+
 const config = getDefaultConfig({
   appName: 'Athena AI Chatbot DApp',
   projectId: import.meta.env.VITE_PROJECT_ID,
@@ -42,7 +44,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <WagmiProvider config={config}>
       <QueryClientProvider client={queryClient}>
         <RainbowKitProvider>
-          <App />
+          <DarkModeProvider>
+            <App />
+          </DarkModeProvider>
         </RainbowKitProvider>
       </QueryClientProvider>
     </WagmiProvider>

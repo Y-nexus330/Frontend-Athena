@@ -9,64 +9,65 @@ import { BorderColor } from '@mui/icons-material';
 
 const IOSSwitch = styled((props) => (
   <Switch focusVisibleClassName=".Mui-focusVisible" disableRipple {...props} />
-))(({ theme }) => ({
-  width: 28,
-  height: 18,
-  padding: 0,
-  '& .MuiSwitch-switchBase': {
-    padding: 2,
-    margin: 1,
-    transitionDuration: '300ms',
-    '&.Mui-checked': {
-      transform: 'translateX(10px)',
-      color: '#000',
-      '& + .MuiSwitch-track': {
-        backgroundColor: '#555',
-        opacity: 1,
-        border: "1px solid #888",
+))(({ theme }) => 
+  ({
+    width: 28,
+    height: 18,
+    padding: 0,
+    '& .MuiSwitch-switchBase': {
+      padding: 2,
+      margin: 1,
+      transitionDuration: '300ms',
+      '&.Mui-checked': {
+        transform: 'translateX(10px)',
+        color: '#000',
+        '& + .MuiSwitch-track': {
+          backgroundColor: '#888',
+          opacity: 1,        
+          ...theme.applyStyles('dark', {
+            backgroundColor: '#888',
+          }),
+        },
+        '&.Mui-disabled + .MuiSwitch-track': {
+          opacity: 0.5,
+        },
+        '.MuiSwitch-thumb': {
+        }
+      },
+      '&.Mui-focusVisible .MuiSwitch-thumb': {
+        color: '#ff0000',
+        border: '6px solid #fff',
+      },
+      '&.Mui-disabled .MuiSwitch-thumb': {
+        color: '#ff0000',
         ...theme.applyStyles('dark', {
-          backgroundColor: '#2ECA45',
+          color: theme.palette.grey[600],
         }),
       },
       '&.Mui-disabled + .MuiSwitch-track': {
-        opacity: 0.5,
+        opacity: 0.7,
+        ...theme.applyStyles('dark', {
+          opacity: 0.3,
+        }),
       },
-      '.MuiSwitch-thumb': {
-      }
     },
-    '&.Mui-focusVisible .MuiSwitch-thumb': {
-      color: '#ff0000',
-      border: '6px solid #fff',
+    '& .MuiSwitch-thumb': {
+      boxSizing: 'border-box',
+      width: "12px !important",
+      height: "12px !important",
     },
-    '&.Mui-disabled .MuiSwitch-thumb': {
-      color: '#ff0000',
+    '& .MuiSwitch-track': {
+      borderRadius: 12,
+      backgroundColor: '#888',
+      opacity: 1,
+      transition: theme.transitions.create(['background-color'], {
+        duration: 500,
+      }),
       ...theme.applyStyles('dark', {
-        color: theme.palette.grey[600],
+        backgroundColor: '#39393D',
       }),
     },
-    '&.Mui-disabled + .MuiSwitch-track': {
-      opacity: 0.7,
-      ...theme.applyStyles('dark', {
-        opacity: 0.3,
-      }),
-    },
-  },
-  '& .MuiSwitch-thumb': {
-    boxSizing: 'border-box',
-    width: "12px !important",
-    height: "12px !important",
-  },
-  '& .MuiSwitch-track': {
-    borderRadius: 12,
-    backgroundColor: '#E9E9EA',
-    opacity: 1,
-    transition: theme.transitions.create(['background-color'], {
-      duration: 500,
-    }),
-    ...theme.applyStyles('dark', {
-      backgroundColor: '#39393D',
-    }),
-  },
-}));
+  }
+));
 
 export default IOSSwitch;

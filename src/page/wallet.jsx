@@ -7,8 +7,11 @@ import { ConnectButton } from '@rainbow-me/rainbowkit';
 import { conciseAddress } from "../utils/helper";
 
 import { AuthContext } from '../context/GlobalContext';
+import { useDarkMode } from "../context/DarkModeContext";
 
 const ConnectWalletButton = ({ handleWalletConnect }) => {
+  const { darkMode } = useDarkMode();
+
   const { plan } = useContext(AuthContext);
   const { address, chain } = useAccount();
 
@@ -60,27 +63,32 @@ const ConnectWalletButton = ({ handleWalletConnect }) => {
                 startIcon={
                   <img
                     src={walletIcon}
-                    alt="Example"
-                    style={{ width: "22px", height: "22px", opacity: "80%" }}
+                    alt="wallet"
+                    style={{
+                      width: "22px", 
+                      height: "22px", 
+                      opacity: "80%",
+                      filter: darkMode ? "invert(1)" : "unset"
+                    }}
                   />
                 }
                 variant="outlined"
                 color="primary"
                 sx={{
                   borderRadius: "8px",
-                  borderColor: `rgba(0,0,0,0.4)`,
+                  borderColor: darkMode ? `rgba(255,255,255,0.4)` : `rgba(0,0,0,0.4)`,
                   borderWidth: "2px",
-                  color: "black",
+                  color: darkMode ? "white" : "black",
                   backgroundColor: "transparent",
                   textTransform: "none",
-                  fontWeight: "bold",
+                  fontWeight: "500",
                   "&:hover": {
                     borderColor: `rgba(0,0,0,0.4)`,
                     borderWidth: "2px",
                   },
                 }}
               >
-              Connect Wallet
+                Connect Wallet
               </Button>
             );
           }
