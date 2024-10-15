@@ -273,6 +273,8 @@ function Chat() {
           <Box 
             className="rounded-3xl"
             sx={{ 
+              maxHeight: { xs: "85vh", sm: "80vh" },
+              overflowX: "hidden",
               padding: "1rem",
               height: "100%",
               display: "flex",
@@ -280,7 +282,7 @@ function Chat() {
               justifyContent: "space-between",
               backgroundColor: darkMode ? "#030718" : "#FEFAF4",
           }}>
-            <Box sx={{ flexGrow: 1, overflow: "auto", p: { xs: 1, sm: 2 } }}>
+            <Box sx={{ height: "100%", flexGrow: 1, overflow: "auto", p: { xs: 1, sm: 2 } }}>
               <ScrollToBottom>
                 {messages.map((message) => (
                   <Message key={message.id} message={message} />
@@ -301,7 +303,11 @@ function Chat() {
                         height: { md: 40 },
                       }}
                     >
-                      A
+                      <img
+                        src={BotIcon} 
+                        alt="arrow"
+                        style={{ width: "32px", height: "32px", backgroundImage: "none" }}
+                      />
                     </Avatar>
                     <Paper
                       sx={{
@@ -328,7 +334,7 @@ function Chat() {
                   backgroundColor: "transparent",
                 }}
               >
-                <Grid container spacing={1} justifyContent="center">
+                <Grid container spacing={2} justifyContent="center">
                   {[
                     "Is this a good time to buy BTC?",
                     "What effect will the BTC etf have on the crypto markets.",
@@ -336,7 +342,7 @@ function Chat() {
                     "How was Cardano created?",
                     "Is Tesla stock a good buy?",
                   ].map((suggestion, index) => (
-                    <Grid item key={index} xs={12} sx={6}>
+                    <Grid item key={index} xs={12} sm={6}>
                       <Box                        
                         onClick={() => handleSuggestedClick(suggestion)}
                         sx={{

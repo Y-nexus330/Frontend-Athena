@@ -100,21 +100,27 @@ const ConnectWalletButton = ({ handleWalletConnect }) => {
                 <img
                   src={walletIcon}
                   alt="Example"
-                  style={{ width: "22px", height: "22px" }}
+                  style={{ 
+                    width: "22px", 
+                    height: "22px",
+                    opacity: "80%",
+                    filter: darkMode ? "invert(1)" : "unset"
+                  }}
                 />
               }
               variant="outlined"
               color="primary"
               sx={{
                 borderRadius: "50px",
-                borderColor: "black",
+                borderColor: darkMode ? `rgba(255,255,255,0.4)` : `rgba(0,0,0,0.4)`,
                 borderWidth: "2px",
-                color: "black",
+                color: darkMode ? "white" : "black",
                 backgroundColor: "transparent",
                 textTransform: "none",
-                fontWeight: "bold",
+                fontWeight: "500",
                 "&:hover": {
-                  borderColor: "black",
+                  borderColor: `rgba(0,0,0,0.4)`,
+                  borderWidth: "2px",
                 },
               }}
             >
