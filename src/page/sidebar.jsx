@@ -89,13 +89,12 @@ const Sidebar = () => {
         flexDirection: "column",
         flexGrow: 1,
         padding: { xs: 1, sm: 1, md: 1 }, // Responsive padding
-        gap: 1,
       }}>
         <ListItem 
           sx={{
             borderRadius: 1,
-            paddingLeft: { xs: 1, sm: 1, md: 2 }, // Responsive padding
-            paddingRight: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+            px: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+            py: 0.5,
             gap: "1rem",
             "&:hover": { backgroundColor: "#10131c", cursor: "pointer" } 
           }}
@@ -107,14 +106,14 @@ const Sidebar = () => {
               style={{ width: "20px", height: "20px" }}
             />
           </ListItemIcon>
-          <ListItemText primaryTypographyProps={{ fontSize: "1rem" }} primary="Chat" />
+          <ListItemText primaryTypographyProps={{ fontSize: "1.2rem" }} primary="Chat" />
         </ListItem>
         <ListItem 
           onClick={openNewsMesh}
           sx={{
             borderRadius: 1,
-            paddingLeft: { xs: 1, sm: 1, md: 2 }, // Responsive padding
-            paddingRight: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+            px: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+            py: 0.5,
             gap: "1rem",
             "&:hover": { backgroundColor: "#10131c", cursor: "pointer" } 
           }}
@@ -126,14 +125,14 @@ const Sidebar = () => {
               style={{ width: "20px", height: "20px" }}
             />
           </ListItemIcon>
-          <ListItemText primaryTypographyProps={{ fontSize: "1rem" }} primary="News Meash" />
+          <ListItemText primaryTypographyProps={{ fontSize: "1.2rem" }} primary="News Meash" />
         </ListItem>
         <ListItem 
           onClick={openPortfolio}
           sx={{
             borderRadius: 1,
-            paddingLeft: { xs: 1, sm: 1, md: 2 }, // Responsive padding
-            paddingRight: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+            px: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+            py: 0.5,
             gap: "1rem",
             "&:hover": { backgroundColor: "#10131c", cursor: "pointer" } 
           }}
@@ -145,7 +144,7 @@ const Sidebar = () => {
               style={{ width: "20px", height: "20px" }}
             />
           </ListItemIcon>
-          <ListItemText primaryTypographyProps={{ fontSize: "1rem" }} primary="Portfolio Insights" />
+          <ListItemText primaryTypographyProps={{ fontSize: "1.2rem" }} primary="Portfolio Insights" />
         </ListItem>
       </List>
       <List sx={{
@@ -158,16 +157,16 @@ const Sidebar = () => {
           onClick={switchOpenSetting}
           sx={{
             borderRadius: 1,
-            paddingLeft: { xs: 1, sm: 1, md: 2 }, // Responsive padding
-            paddingRight: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+            px: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+            py: 0.5,
             gap: "1rem",
             "&:hover": { cursor: "pointer" } 
           }}
         >
           <ListItemIcon sx={{ minWidth: "unset" }}>
-            <SettingsIcon sx={{ color: "white", width: "20px", height: "20px" }} />
+            <SettingsIcon sx={{ color: "white", width: "24px", height: "24px" }} />
           </ListItemIcon>
-          <ListItemText primaryTypographyProps={{ fontSize: "1rem" }} primary="Settings" />
+          <ListItemText primaryTypographyProps={{ fontSize: "1.2rem" }} primary="Settings" />
         </ListItem>
         { openSetting && <Box
           sx={{

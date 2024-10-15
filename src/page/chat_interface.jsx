@@ -222,7 +222,7 @@ function Chat() {
                 variant="body1"
                 component="span"
                 sx={{ 
-                  fontWeight: isBot ? "normal" : "bold",
+                  fontWeight: isBot ? "normal" : "500",
                   color: darkMode ? "#C9D1EC" : "#0E0E0E"
                 }}
               >
@@ -298,7 +298,7 @@ function Chat() {
                   >
                     <Avatar
                       sx={{
-                        bgcolor: "#666666",
+                        bgcolor: darkMode ? "#C9D1EC" : "#D9D9D9",
                         width: { md: 40 },
                         height: { md: 40 },
                       }}
@@ -340,7 +340,7 @@ function Chat() {
                     "What effect will the BTC etf have on the crypto markets.",
                     "Difference between Tron and Ethereum?",
                     "How was Cardano created?",
-                    "Is Tesla stock a good buy?",
+                    // "Is Tesla stock a good buy?",
                   ].map((suggestion, index) => (
                     <Grid item key={index} xs={12} sm={6}>
                       <Box                        
@@ -355,8 +355,8 @@ function Chat() {
                           padding: "20px",
                           color: "gray",
                           background: darkMode? "transparent" : "#F2EFEA",
-                          borderColor: "#E3E3E3",
-                          borderWidth: darkMode ? "1px" : "2px",
+                          // borderColor: "#E3E3E3",
+                          // borderWidth: darkMode ? "1px" : "2px",
                           "&:hover": {
                             cursor: "pointer"
                           }
@@ -420,7 +420,9 @@ function Chat() {
                       color: darkMode ? "#C9D1EC" : "#0E0E0E",
                       "&:hover": {
                         borderColor: darkMode ? "#A4ABCA" : "#D1D1D1",
-                      }
+                      },
+                      fontSize: "1.2rem",
+                      fontWeight: "500",
                     },
                     endAdornment: (
                       <InputAdornment position="end">
