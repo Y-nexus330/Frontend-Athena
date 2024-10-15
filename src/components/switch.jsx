@@ -7,7 +7,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { BorderColor } from '@mui/icons-material';
 
-const IOSSwitch = styled((props) => (
+const CustomSwitch = styled((props) => (
   <Switch focusVisibleClassName=".Mui-focusVisible" disableRipple {...props} />
 ))(({ theme }) => 
   ({
@@ -70,4 +70,4 @@ const IOSSwitch = styled((props) => (
   }
 ));
 
-export default IOSSwitch;
+export default CustomSwitch;

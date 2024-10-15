@@ -26,11 +26,12 @@ import tokenContract from '../utils/tokenContract';
 import checkUsageValidation from '../utils/checkUsageValidation';
 import { getSubscribedPlan } from "../utils/helper";
 
-import LightbulbIcon from "@mui/icons-material/Lightbulb";
+// import LightbulbIcon from "@mui/icons-material/Lightbulb";
 import ConnectWalletButton from "./wallet";
 import ArrowIcon from "../assets/arrow.png";
 import ArrowDarkIcon from "../assets/arrow-dark.png"
 import BotIcon from "../assets/athena-logo.png"
+import LightbulbIcon  from "../assets/light-bulb.png"
 
 import { useDarkMode } from '../context/DarkModeContext';
 
@@ -335,22 +336,46 @@ function Chat() {
                     "How was Cardano created?",
                     "Is Tesla stock a good buy?",
                   ].map((suggestion, index) => (
-                    <Grid item key={index}>
-                      <Button
-                        variant="none"
-                        startIcon={<LightbulbIcon />}
+                    <Grid item key={index} xs={6}>
+                      <Box                        
                         onClick={() => handleSuggestedClick(suggestion)}
                         sx={{
+                          minHeight: "92px",
+                          display: "flex",
+                          gap: 2,
                           textTransform: "none",
                           borderRadius: "12px",
                           margin: "0 5px",
                           padding: "20px",
                           color: "gray",
-                          background: "#dfdfec",
+                          background: darkMode? "transparent" : "#F2EFEA",
+                          borderColor: "#E3E3E3",
+                          borderWidth: darkMode ? "1px" : "2px",
+                          "&:hover": {
+                            cursor: "pointer"
+                          }
                         }}
                       >
-                        {suggestion}
-                      </Button>
+                        <img
+                          src={LightbulbIcon} 
+                          alt="light"
+                          style={{ 
+                            width: "24px", 
+                            height: "24px",
+                            filter: darkMode ? "invert(1)" : "unset"
+                          }}
+                        />                        
+                        <Typography
+                          variant="body1"
+                          component="span"
+                          sx={{ 
+                            textAlign: "left",
+                            color: darkMode ? "#C9D1EC" : "#0E0E0E"
+                          }}
+                        >
+                          {suggestion}
+                        </Typography>
+                      </Box>
                     </Grid>
                   ))}
                 </Grid>
@@ -393,7 +418,7 @@ function Chat() {
                           <img
                             src={darkMode ? ArrowDarkIcon : ArrowIcon} 
                             alt="arrow"
-                            style={{ width: "32px", height: "32px" }}
+                            style={{ width: "32px", height: "30px" }}
                           />
                         </Box>
                       </InputAdornment>

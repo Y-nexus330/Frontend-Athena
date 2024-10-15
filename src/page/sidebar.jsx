@@ -9,7 +9,6 @@ import {
   Avatar,
   IconButton,
   Drawer,
-  Switch
 } from "@mui/material";
 import ChatIcon from "../assets/dh.png";
 import BusinessIcon from "../assets/briefcase.png";
@@ -19,7 +18,7 @@ import NewsIcon from "../assets/newspaper.png";
 import SettingsIcon from "@mui/icons-material/Settings";
 import MenuIcon from "@mui/icons-material/Menu";
 import logo from "../assets/athena-dapp-logo.png";
-import IOSSwitch from "../components/switch";
+import CustomSwitch from "../components/switch";
 
 import { AuthContext } from '../context/GlobalContext';
 import { useDarkMode } from "../context/DarkModeContext";
@@ -207,7 +206,7 @@ const Sidebar = () => {
             >
               { `Dark Mode` }
             </Typography>
-            <IOSSwitch sx={{ m: 1 }} onChange={switchDarkMode} />
+            <CustomSwitch onChange={switchDarkMode} />
           </Box>
           <Box sx={{
             padding: 1,
