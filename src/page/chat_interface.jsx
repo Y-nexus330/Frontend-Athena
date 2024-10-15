@@ -223,7 +223,8 @@ function Chat() {
                 component="span"
                 sx={{ 
                   fontWeight: isBot ? "normal" : "500",
-                  color: darkMode ? "#C9D1EC" : "#0E0E0E"
+                  color: darkMode ? "#C9D1EC" : "#0E0E0E",
+                  fontSize: "1.2rem"
                 }}
               >
                 {line}
@@ -376,7 +377,7 @@ function Chat() {
                           component="span"
                           sx={{ 
                             textAlign: "left",
-                            color: darkMode ? "#C9D1EC" : "#0E0E0E"
+                            color: darkMode ? "#C9D1EC" : "#0E0E0E",
                           }}
                         >
                           {suggestion}
