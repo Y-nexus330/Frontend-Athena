@@ -387,6 +387,13 @@ function Chat() {
             <Grid container spacing={2} alignItems="flex-end">
               <Grid item xs={12}>
                 <TextField
+                  sx={{
+                    '& .MuiOutlinedInput-root': {
+                      '&.Mui-focused fieldset': {
+                        borderColor: darkMode ? "#A4ABCA" : "#D1D1D1",
+                      }
+                    }                    
+                  }}
                   fullWidth
                   size="large"
                   placeholder="Ask Athena!"
@@ -396,6 +403,7 @@ function Chat() {
                   disabled={isDisabled}
                   onChange={handleInputChange}
                   onKeyPress={handleKeyPress}
+                  autoComplete="off"
                   InputProps={{
                     sx: {
                       borderRadius: "50px", // Make the TextField completely rounded
@@ -403,7 +411,10 @@ function Chat() {
                       paddingLeft: "18px",
                       borderColor: darkMode ? "#A4ABCA" : "#D1D1D1",
                       borderWidth: "1px",
-                      color: darkMode ? "#C9D1EC" : "#0E0E0E"
+                      color: darkMode ? "#C9D1EC" : "#0E0E0E",
+                      "&:hover": {
+                        borderColor: darkMode ? "#A4ABCA" : "#D1D1D1",
+                      }
                     },
                     endAdornment: (
                       <InputAdornment position="end">
