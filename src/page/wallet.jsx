@@ -6,13 +6,13 @@ import { useAccount } from "wagmi";
 import { ConnectButton } from '@rainbow-me/rainbowkit';
 import { conciseAddress } from "../utils/helper";
 
-import { AuthContext } from '../context/GlobalContext';
+import { useGlobalContext } from '../context/GlobalContext';
 import { useDarkMode } from "../context/DarkModeContext";
 
 const ConnectWalletButton = ({ handleWalletConnect }) => {
   const { darkMode } = useDarkMode();
 
-  const { plan } = useContext(AuthContext);
+  const { plan } = useGlobalContext();
   const { address, chain } = useAccount();
 
   useEffect(() => {
@@ -111,7 +111,7 @@ const ConnectWalletButton = ({ handleWalletConnect }) => {
               variant="outlined"
               color="primary"
               sx={{
-                borderRadius: "50px",
+                borderRadius: "8px",
                 borderColor: darkMode ? `rgba(255,255,255,0.4)` : `rgba(0,0,0,0.4)`,
                 borderWidth: "2px",
                 color: darkMode ? "white" : "black",

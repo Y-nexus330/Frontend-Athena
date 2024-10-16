@@ -16,10 +16,10 @@ import LineChart from "./message_chart";
 import BouncingDotsLoader from "../components/LoaderDots";
 import BitCoin from "../assets/bitcoin.png";
 
-import { AuthContext } from '../context/GlobalContext';
+import { useGlobalContext } from '../context/GlobalContext';
 
 const NewsMesh = () => {
-  const { newsData, setNewsData } = useContext(AuthContext);
+  const { newsData, setNewsData } = useGlobalContext();
 
   const initRef = useRef(false);
   
@@ -78,8 +78,6 @@ const NewsMesh = () => {
   }, []);
 
   const Message = ({ message }) => {
-    const lines = message.text.split("\n");
-
     return (
       <Box
         sx={{
@@ -100,85 +98,88 @@ const NewsMesh = () => {
             marginTop: 1,
           }}
         >
-        <Grid container spacing={2}>
-          <Grid item xs={6}>
-            <Box className="panel-content">
-              <Typography
-                variant="overline"
-                component="div"
-                sx={{ fontWeight: "bold" }}
-              >
-                BTC Price
-              </Typography>
-              <Typography
-                variant="body2"
-                component="div"
-                sx={{ fontWeight: "bold" }}
-              >
-                { message.btcPrice.toLocaleString() }
-              </Typography>
-            </Box>
+          <Grid container spacing={2}>
+            <Grid item xs={6}>
+              <Box className="panel-content">
+                <Typography
+                  variant="overline"
+                  component="div"
+                  sx={{ fontWeight: "bold" }}
+                >
+                  BTC Price
+                </Typography>
+                <Typography
+                  variant="body2"
+                  component="div"
+                  sx={{ fontWeight: "bold" }}
+                >
+                  { message.btcPrice.toLocaleString() }
+                </Typography>
+              </Box>
+            </Grid>
+            <Grid item xs={6}>
+              <Box className="panel-content">
+                <Typography
+                  variant="overline"
+                  component="div"
+                  sx={{ fontWeight: "bold" }}
+                >
+                  ETH Price
+                </Typography>
+                <Typography
+                  variant="body2"
+                  component="div"
+                  sx={{ fontWeight: "bold" }}
+                >
+                  { message.ethPrice.toLocaleString() }
+                </Typography>
+              </Box>
+            </Grid>
           </Grid>
-          <Grid item xs={6}>
-            <Box className="panel-content">
-              <Typography
-                variant="overline"
-                component="div"
-                sx={{ fontWeight: "bold" }}
-              >
-                ETH Price
-              </Typography>
-              <Typography
-                variant="body2"
-                component="div"
-                sx={{ fontWeight: "bold" }}
-              >
-                { message.ethPrice.toLocaleString() }
-              </Typography>
-            </Box>
-          </Grid>
-        </Grid>
-        {message.text.split("\n-").map((line, index) => 
-          {
-            let parsed = parseTextLine(line);
+          <Box>
+          {message.text.split("\n-").map((line, index) => 
+            {
+              let parsed = parseTextLine(line);
 
-            if (index === 0) {
-              return (<></>);
+              if (index === 0) {
+                return (<Box key={index}></Box>);
+              }
+
+              if (parsed.title || parsed.content) {
+                return (
+                  <Box key={index} className="panel-content">
+                    { parsed.title && <Typography
+                      variant="body2"
+                      component="div"
+                      sx={{ marginTop: 2, fontWeight: "bold" }}
+                    >
+                      { parsed.title }
+                    </Typography> 
+                    }
+
+                    { parsed.content && <Typography
+                      variant="subtitle1"
+                      component="div"
+                      sx={{ marginTop: 1, fontWeight: "normal" }}
+                    >
+                      { parsed.content }
+                    </Typography> 
+                    }
+                  </Box>
+                )
+              }
+
+              return (<Box key={index}></Box>);
             }
-
-            if (parsed.title || parsed.content) {
-            return (
-              <React.Fragment key={index}>
-                <Box className="panel-content">
-                  { parsed.title && <Typography
-                    variant="body2"
-                    component="div"
-                    sx={{ marginTop: 2, fontWeight: "bold" }}
-                  >
-                    { parsed.title }
-                  </Typography> 
-                  }
-
-                  { parsed.content && <Typography
-                    variant="subtitle1"
-                    component="div"
-                    sx={{ marginTop: 1, fontWeight: "normal" }}
-                  >
-                    { parsed.content }
-                  </Typography> 
-                  }
-                </Box>
-              </React.Fragment>)
-            }
-          }
-        )}
-        {message.times && message.prices && (
-          <LineChart
-            timeData={message.times}
-            priceData={message.prices}
-            ticker={message.ticker}
-          />
-        )}
+          )}
+          </Box>
+          {message.times && message.prices && (
+            <LineChart
+              timeData={message.times}
+              priceData={message.prices}
+              ticker={message.ticker}
+            />
+          )}
         </Paper>
       </Box>
     );

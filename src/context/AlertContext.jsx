@@ -49,6 +49,9 @@ export const AlertProvider = ({ children }) => {
       py: 3,
       px: 4,
       borderRadius: '12px',
+      "&:focus-visible": {
+        outline: "none",
+      }
     },
     inner: {
       position: 'relative',
@@ -64,7 +67,7 @@ export const AlertProvider = ({ children }) => {
         aria-labelledby="parent-modal-title"
         aria-describedby="parent-modal-description"
       >
-        <Box sx={{ ...style.outer, width: 500 }}>
+        <Box sx={{ ...style.outer, width: { xs: "90vw", sm: "500px" } }}>
           <Box sx={{ ...style.inner }}>
             <Box className="closeButton">
               <Box

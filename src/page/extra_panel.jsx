@@ -6,7 +6,7 @@ import {
 
 import CloseIcon from '@mui/icons-material/Close';
 
-import { AuthContext } from '../context/GlobalContext';
+import { useGlobalContext } from '../context/GlobalContext';
 
 import Slide from '@mui/material/Slide';
 
@@ -18,7 +18,7 @@ import { useDarkMode } from "../context/DarkModeContext";
 const ExtraPanel = () => {
   const { darkMode } = useDarkMode();
 
-  const { openPanel, setOpenPanel, setSideBarOpen } = React.useContext(AuthContext);
+  const { openPanel, setOpenPanel, setSideBarOpen } = useGlobalContext();
   const containerRef = React.useRef(null);
 
   const closePanel = () => {

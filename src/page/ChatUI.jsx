@@ -5,7 +5,9 @@ import ExtraPanel from './extra_panel';
 import Chat from "./chat_interface";
 
 import { getFormattedDateStr } from "../utils/helper";
-import { AuthContext } from '../context/GlobalContext';
+import getUsageCount from '../utils/getUsageCount';
+
+import { useGlobalContext } from '../context/GlobalContext';
 
 import { styled } from '@mui/material/styles';
 
@@ -21,28 +23,22 @@ const MainContainer = styled((props) => (
 }));
 
 const ChatUI = () => {
-  const { setUsageCount } = useContext(AuthContext);
+  const { network, walletAddress, setUsageCount } = useGlobalContext();
 
   const initRef = useRef(false);
 
-  useEffect(() => {
-    if (!initRef.current) {
-      initRef.current = true;
-      const localUsageCount = localStorage.getItem('usage');
+  const fetchUsageCount = async () => {
+    const usageCount = await getUsageCount(network, walletAddress);
+    console.log(usageCount);
+    
+    setUsageCount(usageCount);
+  }
 
-      if (localUsageCount) {
-        const storageUsage = JSON.parse(localUsageCount);
-        setUsageCount(parseInt(storageUsage.count));
-      } else {
-        const formattedDateStr = getFormattedDateStr();
-        localStorage.setItem('usage', JSON.stringify({
-          date: formattedDateStr,
-          count: 0,
-        }));
-        setUsageCount(0);
-      }
+  useEffect(() => {
+    if (network && walletAddress) {
+      fetchUsageCount();
     }
-  }, [])
+  }, [network, walletAddress])
 
   return (
     <MainContainer 

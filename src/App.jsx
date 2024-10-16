@@ -9,7 +9,7 @@ import ChatUI from "./page/ChatUI";
 // import theme from "./theme";
 
 import { Helmet } from 'react-helmet';
-import GlobalContext from "./context/GlobalContext";
+import GlobalContextProvider from "./context/GlobalContext";
 import { AlertProvider } from "./context/AlertContext";
 import { useDarkMode } from "./context/DarkModeContext";
 
@@ -54,11 +54,11 @@ function App() {
         <meta name="description" content="Athena provides real-time financial data chatbot services." />
         <meta name="keywords" content="athena, chatbot, financial, real-time" />
       </Helmet>
-      <GlobalContext>
+      <GlobalContextProvider>
         <AlertProvider>
           <ChatUI />
         </AlertProvider>
-      </GlobalContext>
+      </GlobalContextProvider>
     </ThemeProvider>
   );
 }

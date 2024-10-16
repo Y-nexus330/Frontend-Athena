@@ -16,7 +16,7 @@ import LineChart from "./message_chart";
 import BouncingDotsLoader from "../components/LoaderDots";
 import ScrollToBottom from 'react-scroll-to-bottom';
 
-import { AuthContext } from '../context/GlobalContext';
+import { useGlobalContext } from '../context/GlobalContext';
 import { useAlert } from '../context/AlertContext';
 
 import { useAccount, useReadContract } from 'wagmi';
@@ -37,10 +37,17 @@ import { useDarkMode } from '../context/DarkModeContext';
 
 function Chat() {
   const { darkMode } = useDarkMode();
-  const { handleWalletConnect } = useContext(AuthContext);
-
-  const { network, walletAddress, usageCount, IncreaseUsageCount, setPlan } = useContext(AuthContext);
   const showAlert = useAlert();
+  
+  const { 
+    network, 
+    walletAddress, 
+    usageCount, 
+    IncreaseUsageCount, 
+    setPlan, 
+    handleWalletConnect 
+  } = useGlobalContext();
+  
 
   const [balance, setBalance] = useState(0);
 
@@ -187,6 +194,7 @@ function Chat() {
           alignItems: "start",
           marginTop: { sm: 6 },
           marginBottom: { xs: 1, sm: 2 },
+          overflowX: "hidden"
         }}
       >
         <Avatar

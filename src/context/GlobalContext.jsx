@@ -1,14 +1,22 @@
-import { createContext, useState, useEffect, useRef } from "react";
-import { useAccount } from 'wagmi';
+import { createContext, useState, useContext } from "react";
 
-import { getFormattedDateStr } from "../utils/helper";
+import axios from "axios";
+import { isMobile, browserName, osName } from 'react-device-detect';
 
-export const AuthContext = createContext();
+const GlobalContext = createContext();
 
-export default function GlobalContext(props) {
+export const useGlobalContext = () => {
+  const context = useContext(GlobalContext);
+
+  if (!context) {
+    throw new Error('useGlobalContext must be used within an GlobalContextProvider');
+  }
+
+  return context;
+};
+
+export default function GlobalContextProvider(props) {
 	const { children } = props;
-
-	const { address } = useAccount();
 
 	const [walletAddress, setWalletAddress] = useState(null);
 	const [network, setNetwork] = useState(null);
@@ -17,44 +25,48 @@ export default function GlobalContext(props) {
 	const [sideBarOpen, setSideBarOpen] = useState(false);
 	const [plan, setPlan] = useState(null);
 	const [newsData, setNewsData] = useState(null);
+	const [sessionId, setSessionId] = useState(null);
+
+	const saveLogin = async (data) => {
+		try {
+			// Get device information
+			const deviceInfo = {
+				browser: browserName,
+				os: osName,
+				isMobile: isMobile
+			};
+
+			const apiUrl = import.meta.env.VITE_API_URL;
+			const response = await axios.post(apiUrl + 'login', { 
+				address: data.account,
+				device: JSON.stringify(deviceInfo)
+			});
+			
+			if (response.data && response.data.login) {
+				setSessionId(response.data.login)
+			}	
+		} catch (error) {
+			console.error(error);
+		}
+	}
 
 	const handleWalletConnect = (data) => {
 		setNetwork(data.chain);
 		setWalletAddress(data.account);
-	}
 
-	const IncreaseUsageCount = () => {
-		const formattedDateStr = getFormattedDateStr();
-
-		const localUsageCount = localStorage.getItem('usage');
-		if (localUsageCount) {
-			const storageUsage = JSON.parse(localUsageCount);
-			
-			if (storageUsage.date === formattedDateStr) {
-				localStorage.setItem('usage', JSON.stringify({
-					date: formattedDateStr,
-					count: storageUsage.count + 1,
-				}));
-			} else {
-				localStorage.setItem('usage', JSON.stringify({
-					date: formattedDateStr,
-					count: 1,
-				}));
-			}
-
-			setUsageCount(storageUsage.count + 1);
+		if (data.chain && data.account) {
+			saveLogin(data);
 		} else {
-			localStorage.setItem('usage', JSON.stringify({
-				date: formattedDateStr,
-				count: 1,
-			}));
-
-			setUsageCount(1);
+			setSessionId(null);
 		}
 	}
 
+	const IncreaseUsageCount = () => {
+		setUsageCount(usageCount + 1);
+	}
+
 	return (
-		<AuthContext.Provider
+		<GlobalContext.Provider
 			value={{
 				network,
 				walletAddress,
@@ -63,6 +75,7 @@ export default function GlobalContext(props) {
 				plan,
 				sideBarOpen,
 				newsData,
+				sessionId,
 				setUsageCount,
 				handleWalletConnect,
 				setOpenPanel,
@@ -70,9 +83,10 @@ export default function GlobalContext(props) {
 				setPlan,
 				setSideBarOpen,
 				setNewsData,
+				setSessionId
 			}}
 		>
 			{children}
-		</AuthContext.Provider>
+		</GlobalContext.Provider>
 	)
 }

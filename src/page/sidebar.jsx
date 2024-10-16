@@ -20,12 +20,12 @@ import MenuIcon from "@mui/icons-material/Menu";
 import logo from "../assets/athena-dapp-logo.png";
 import CustomSwitch from "../components/switch";
 
-import { AuthContext } from '../context/GlobalContext';
+import { useGlobalContext } from '../context/GlobalContext';
 import { useDarkMode } from "../context/DarkModeContext";
 
 const Sidebar = () => {
   const { darkMode, toggleDarkMode } = useDarkMode();
-  const { openPanel, setOpenPanel, sideBarOpen, setSideBarOpen } = React.useContext(AuthContext);
+  const { openPanel, setOpenPanel, sideBarOpen, setSideBarOpen } = useGlobalContext();
 
   const [openSetting, setOpenSetting] = React.useState(false);
 

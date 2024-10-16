@@ -7,16 +7,21 @@ import { getSubscribedPlan } from "../utils/helper";
 
 const checkUsageValidation = (count, network, wallet, balance) => {
   if (!network || !wallet) {
-    if (count > freeDailyLimit) {
-      return {
-        success: false,
-        error: {
-          title: 'Connect Wallet to continue',
-          content: 'You must be holding at least 60,000 $athena tokens to continue accessing the app.'
-        }
+    return {
+      success: false,
+      error: {
+        title: 'Connect Wallet to continue',
+        content: 'You must be holding at least 60,000 $athena tokens to continue accessing the app.'
       }
-    } 
+    }    
   } else {
+    if (count < freeDailyLimit) {
+      return {
+        success: true,
+        error: null
+      }  
+    } 
+    
     const currentPackage = getSubscribedPlan(balance);
 
     if (!currentPackage) {
