@@ -42,8 +42,8 @@ export default function GlobalContextProvider(props) {
 				device: JSON.stringify(deviceInfo)
 			});
 			
-			if (response.data && response.data.login) {
-				setSessionId(response.data.login)
+			if (response.data.success && response.data.data.login) {
+				setSessionId(response.data.data.login)
 			}	
 		} catch (error) {
 			console.error(error);
@@ -61,7 +61,7 @@ export default function GlobalContextProvider(props) {
 		}
 	}
 
-	const IncreaseUsageCount = () => {
+	const increaseUsageCount = () => {
 		setUsageCount(usageCount + 1);
 	}
 
@@ -79,7 +79,7 @@ export default function GlobalContextProvider(props) {
 				setUsageCount,
 				handleWalletConnect,
 				setOpenPanel,
-				IncreaseUsageCount,
+				increaseUsageCount,
 				setPlan,
 				setSideBarOpen,
 				setNewsData,

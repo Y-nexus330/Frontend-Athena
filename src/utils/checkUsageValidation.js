@@ -5,8 +5,8 @@ import  {
 
 import { getSubscribedPlan } from "../utils/helper";
 
-const checkUsageValidation = (count, network, wallet, balance) => {
-  if (!network || !wallet) {
+const checkUsageValidation = (count, wallet, balance) => {
+  if (!wallet) {
     return {
       success: false,
       error: {
@@ -15,31 +15,26 @@ const checkUsageValidation = (count, network, wallet, balance) => {
       }
     }    
   } else {
-    if (count < freeDailyLimit) {
-      return {
-        success: true,
-        error: null
-      }  
-    } 
-    
-    const currentPackage = getSubscribedPlan(balance);
+    if (count >= freeDailyLimit) {    
+      const currentPackage = getSubscribedPlan(balance);
 
-    if (!currentPackage) {
-      return {
-        success: false,
-        error: {
-          title: 'Token Balance is not enough',
-          content: 'You must be holding at least 60,000 $athena tokens to continue accessing the app.',
+      if (!currentPackage) {
+        return {
+          success: false,
+          error: {
+            title: 'Token Balance is not enough',
+            content: 'You must be holding at least 60,000 $athena tokens to continue accessing the app.',
+          }
         }
       }
-    }
 
-    if (count > currentPackage.limit) {
-      return {
-        success: false,
-        error: {
-          title: 'Daily Limitation',
-          content: `Your current plan is ${currentPackage.title}, and it's daily limitation is ${currentPackage.limit}. You have reached your daily limit. Please try again later.`,
+      if (count > currentPackage.limit) {
+        return {
+          success: false,
+          error: {
+            title: 'Daily Limitation',
+            content: `Your current plan is ${currentPackage.title}, and it's daily limitation is ${currentPackage.limit}. You have reached your daily limit. Please try again later.`,
+          }
         }
       }
     }

@@ -1,20 +1,20 @@
 import axios from "axios";
 
-const getUsageCount = async (network, wallet) => {
-  if (!network || !wallet) {
+const getUsageCount = async (wallet) => {
+  if (!wallet) {
     return -1;    
   } 
 
   try {
     const apiUrl = import.meta.env.VITE_API_URL;
     const response = await axios.post(apiUrl + 'usage', { 
-      network: network.id,
       address: wallet
     });
     
-    console.log(response.data);
-
-    return response.data.usage;
+    if (response.data.success)
+      return response.data.data.usage;
+    else
+      return -1;
   } catch (error) {
     console.error(error);
     return -1;

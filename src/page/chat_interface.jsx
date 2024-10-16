@@ -40,14 +40,12 @@ function Chat() {
   const showAlert = useAlert();
   
   const { 
-    network, 
     walletAddress, 
     usageCount, 
-    IncreaseUsageCount, 
+    increaseUsageCount, 
     setPlan, 
     handleWalletConnect 
-  } = useGlobalContext();
-  
+  } = useGlobalContext();  
 
   const [balance, setBalance] = useState(0);
 
@@ -98,9 +96,9 @@ function Chat() {
     if (message.trim() !== "") {
       const usageValidation = checkUsageValidation(
         usageCount, 
-        network, 
         walletAddress,
-        balance);
+        balance
+      );
 
       if (!usageValidation.success) {
         showAlert(usageValidation.error);
@@ -122,12 +120,10 @@ function Chat() {
 
         // Construct the URL with the user's input as a query parameter
         const apiUrl = import.meta.env.VITE_API_URL;
-        const response = await axios.get(
-          apiUrl,
-          {
-            params: { message: message },
-          }
-        );
+        const response = await axios.post(apiUrl, {
+          address: walletAddress,
+          message: message,
+        });
 
         // Assuming the server sends back a JSON object with a 'reply' key
         const botMessage = {
@@ -142,7 +138,7 @@ function Chat() {
         setMessages((currentMessages) => [...currentMessages, botMessage]); // Add bot's response to the chat
 
         // Increase API usage acount
-        IncreaseUsageCount();
+        increaseUsageCount();
       } catch (error) {
         console.error("Error:", error);
         const errorMessage = {

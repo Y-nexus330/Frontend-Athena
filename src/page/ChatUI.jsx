@@ -25,12 +25,8 @@ const MainContainer = styled((props) => (
 const ChatUI = () => {
   const { network, walletAddress, setUsageCount } = useGlobalContext();
 
-  const initRef = useRef(false);
-
   const fetchUsageCount = async () => {
-    const usageCount = await getUsageCount(network, walletAddress);
-    console.log(usageCount);
-    
+    const usageCount = await getUsageCount(walletAddress);
     setUsageCount(usageCount);
   }
 
