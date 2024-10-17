@@ -232,7 +232,7 @@ function Chat() {
                 sx={{ 
                   fontWeight: isBot ? "normal" : "500",
                   color: darkMode ? "#C9D1EC" : "#0E0E0E",
-                  fontSize: "1.2rem"
+                  fontSize: "1rem"
                 }}
               >
                 {line}
@@ -430,7 +430,7 @@ function Chat() {
                       "&:hover": {
                         borderColor: darkMode ? "#A4ABCA" : "#D1D1D1",
                       },
-                      fontSize: "1.2rem",
+                      fontSize: "1rem",
                       fontWeight: "500",
                     },
                     endAdornment: (
