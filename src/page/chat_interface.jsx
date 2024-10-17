@@ -191,6 +191,7 @@ function Chat() {
         sx={{
           display: "flex",
           flexDirection: isBot ? "row" : "row",
+          justifyContent: "flex-start",
           alignItems: "start",
           marginTop: { xs: 1, sm: 2 },
           marginBottom: { xs: 1, sm: 2 },
@@ -202,15 +203,18 @@ function Chat() {
           sx={{
             bgcolor: darkMode ? "#C9D1EC" : "#D9D9D9",
             color: darkMode? "#000" : "#000",
-            width: { md: 40 },
-            height: { md: 40 },
+            width: { xs: 24, sm: 32 },
+            height: { xs: 24, sm: 32 },
           }}
         >
           {isBot ? (
             <img
               src={BotIcon} 
               alt="arrow"
-              style={{ width: "32px", height: "32px" }}
+              style={{ 
+                width: { xs: 24, sm: 32 },
+                height: { xs: 24, sm: 32 },
+              }}
             />
           ) : "Y"}
         </Avatar>
@@ -223,7 +227,7 @@ function Chat() {
             textAlign: "left",
             marginLeft: { xs: 1, sm: 2 },
             marginTop: wordCounts < 8 ? 0.5 : 0,
-            width: "90%",
+            maxWidth: "90%"
           }}
         >
           {message.text.split("\n").map((line, index) => (
