@@ -288,7 +288,7 @@ function Chat() {
           <Box 
             className="rounded-3xl"
             sx={{ 
-              maxHeight: { xs: "85vh", sm: "80vh" },
+              maxHeight: { xs: "83vh", sm: "80vh" },
               overflowX: "hidden",
               padding: "1rem",
               height: "100%",
@@ -314,14 +314,18 @@ function Chat() {
                     <Avatar
                       sx={{
                         bgcolor: darkMode ? "#C9D1EC" : "#D9D9D9",
-                        width: { md: 40 },
-                        height: { md: 40 },
+                        width: { xs: 24, sm: 32 },
+                        height: { xs: 24, sm: 32 },
                       }}
                     >
                       <img
                         src={BotIcon} 
                         alt="arrow"
-                        style={{ width: "32px", height: "32px", backgroundImage: "none" }}
+                        style={{ 
+                          width: { xs: 24, sm: 32 },
+                          height: { xs: 24, sm: 32 },
+                          backgroundImage: "none" 
+                        }}
                       />
                     </Avatar>
                     <Paper
