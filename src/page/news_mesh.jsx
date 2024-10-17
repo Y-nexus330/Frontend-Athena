@@ -19,7 +19,7 @@ import BitCoin from "../assets/bitcoin.png";
 import { useGlobalContext } from '../context/GlobalContext';
 
 const NewsMesh = () => {
-  const { newsData, setNewsData } = useGlobalContext();
+  const { walletAddress, newsData, setNewsData } = useGlobalContext();
 
   const initRef = useRef(false);
   
@@ -32,12 +32,18 @@ const NewsMesh = () => {
         setLoading(true);
 
         const apiUrl = import.meta.env.VITE_API_URL;
-        const response = await axios.get(
-          apiUrl,
-          {
-            params: { message: 'Latest News on Bitcoin' },
-          }
-        );
+        // const response = await axios.get(
+        //   apiUrl,
+        //   {
+        //     params: { message: 'Latest News on Bitcoin' },
+        //   }
+        // );
+
+        const response = await axios.post(apiUrl + 'message', {
+          address: walletAddress,
+          message: 'Latest News on Bitcoin',
+          news: true,
+        });
         
         const botMessage = {
           text: response.data.message,
