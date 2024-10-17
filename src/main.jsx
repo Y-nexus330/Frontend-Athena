@@ -13,14 +13,14 @@ import {
 import { WagmiProvider } from 'wagmi';
 
 import {
-  // mainnet,
+  mainnet,
   // polygon,
   // optimism,
   // arbitrum,
   // base,
   // bscTestnet
   // goerli
-  sepolia
+  // sepolia
 } from 'wagmi/chains';
 
 import {
