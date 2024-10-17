@@ -54,11 +54,11 @@ export default function GlobalContextProvider(props) {
 		setNetwork(data.chain);
 		setWalletAddress(data.account);
 
-		// if (data.chain && data.account) {
-		// 	saveLogin(data);
-		// } else {
-		// 	setSessionId(null);
-		// }
+		if (data.chain && data.account) {
+			saveLogin(data);
+		} else {
+			setSessionId(null);
+		}
 	}
 
 	const increaseUsageCount = () => {
