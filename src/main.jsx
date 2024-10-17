@@ -33,7 +33,7 @@ import { DarkModeProvider } from "./context/DarkModeContext";
 const config = getDefaultConfig({
   appName: 'Athena AI Chatbot DApp',
   projectId: import.meta.env.VITE_PROJECT_ID,
-  chains: [sepolia], // [mainnet, polygon, optimism, arbitrum, base],
+  chains: [mainnet], // [mainnet, polygon, optimism, arbitrum, base],
   ssr: false, // If your dApp uses server side rendering (SSR)
 });
 
