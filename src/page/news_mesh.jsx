@@ -102,6 +102,7 @@ const NewsMesh = () => {
             textAlign: "left",
             marginLeft: 0,
             marginTop: 1,
+            backgroundImage: "unset !important"
           }}
         >
           <Grid container spacing={2}>
