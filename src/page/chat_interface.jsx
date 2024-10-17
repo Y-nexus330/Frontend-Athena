@@ -120,7 +120,7 @@ function Chat() {
 
         // Construct the URL with the user's input as a query parameter
         const apiUrl = import.meta.env.VITE_API_URL;
-        const response = await axios.post(apiUrl, {
+        const response = await axios.post(apiUrl + 'message', {
           address: walletAddress,
           message: message,
         });
