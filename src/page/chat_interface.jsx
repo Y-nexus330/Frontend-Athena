@@ -186,6 +186,9 @@ function Chat() {
       return words.length;
     });
 
+    const codeBlockPattern = /```\s*([\s\S]*?)\s*```/g;
+    const matchedCodeBlocks = [...message.text.matchAll(codeBlockPattern)].map(match => match[1]);
+
     return (
       <Box
         sx={{
@@ -227,10 +230,11 @@ function Chat() {
             textAlign: "left",
             marginLeft: { xs: 1, sm: 2 },
             marginTop: wordCounts < 8 ? 0.5 : 0,
-            maxWidth: "90%"
+            maxWidth: "90%",
+            whiteSpace: "pre-wrap"
           }}
         >
-          {message.text.split("\n").map((line, index) => (
+          {/* {message.text.split("\n").map((line, index) => (
             <React.Fragment key={index}>
               <Typography
                 variant="body1"
@@ -245,7 +249,47 @@ function Chat() {
               </Typography>
               {index !== message.text.split("\n").length - 1 && <br />}
             </React.Fragment>
+          ))} */}
+
+          {message.text.split(codeBlockPattern).map((text, index) => (
+            index % 2 === 0 ? (
+              <React.Fragment key={index}>
+                {text.split("\n").map((line, line_index) => (
+                  <React.Fragment key={line_index}>
+                    <Typography
+                      variant="body1"
+                      component="pre"
+                      sx={{ 
+                        fontWeight: isBot ? "normal" : "500",
+                        color: darkMode ? "#C9D1EC" : "#0E0E0E",
+                        fontSize: "1rem",
+                        textWrap: "pretty"
+                      }}
+                    >
+                      {line}
+                    </Typography>
+                    {line_index !== text.split("\n").length - 1 && <br />}
+                  </React.Fragment>
+                ))}
+              </React.Fragment>
+            ) : (
+              <React.Fragment key={index}>
+                <Typography
+                  variant="body1"
+                  component="pre"
+                  sx={{ 
+                    fontWeight: isBot ? "normal" : "500",
+                    color: darkMode ? "#C9D1EC" : "#0E0E0E",
+                    fontSize: "1rem"
+                  }}
+                >
+                  <code>{matchedCodeBlocks[(index - 1) / 2]}</code>
+                </Typography>
+                {index !== message.text.split("\n").length - 1 && <br />}
+              </React.Fragment>              
+            )
           ))}
+
           {isBot && message.times && message.prices && (
             <LineChart
               timeData={message.times}
