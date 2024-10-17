@@ -192,9 +192,10 @@ function Chat() {
           display: "flex",
           flexDirection: isBot ? "row" : "row",
           alignItems: "start",
-          marginTop: { sm: 6 },
+          marginTop: { xs: 1, sm: 2 },
           marginBottom: { xs: 1, sm: 2 },
-          overflowX: "hidden"
+          overflowX: "hidden",
+          width: "100%",
         }}
       >
         <Avatar
@@ -215,13 +216,14 @@ function Chat() {
         </Avatar>
         <Paper
           sx={{
-            p: { sm: 0 },
+            p: 0,
             backgroundColor: "transparent",
             backgroundImage: "unset",
             boxShadow: "none",
             textAlign: "left",
-            marginLeft: 2,
+            marginLeft: { xs: 1, sm: 2 },
             marginTop: wordCounts < 8 ? 0.5 : 0,
+            width: "90%",
           }}
         >
           {message.text.split("\n").map((line, index) => (
