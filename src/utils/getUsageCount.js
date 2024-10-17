@@ -1,6 +1,8 @@
 import axios from "axios";
 
 const getUsageCount = async (wallet) => {
+  return 0;
+  
   if (!wallet) {
     return -1;    
   } 
