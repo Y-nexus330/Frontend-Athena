@@ -197,7 +197,7 @@ function Chat() {
           justifyContent: "flex-start",
           alignItems: "start",
           marginTop: { xs: 1, sm: 2 },
-          marginBottom: { xs: 1, sm: 2 },
+          marginBottom: isBot ? { xs: 2, sm: 4 } : { xs: 1, sm: 2 },
           overflowX: "hidden",
           width: "100%",
         }}
