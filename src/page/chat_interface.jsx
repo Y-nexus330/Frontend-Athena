@@ -267,7 +267,8 @@ function Chat() {
                         fontWeight: isBot ? "normal" : "500",
                         color: darkMode ? "#C9D1EC" : "#0E0E0E",
                         fontSize: "1rem",
-                        textWrap: "pretty"
+                        textWrap: "pretty",
+                        marginBottom: { xs: 0.5, sm: 1 }
                       }}
                     >
                       {line}
