@@ -91,7 +91,7 @@ const Sidebar = () => {
   const openRecentItem = (item)=> {
     console.log(item);
     setRecentMessage(item);
-    fetchRecentQueries();
+    // fetchRecentQueries();
   }
 
   const openChatPage = () => {
