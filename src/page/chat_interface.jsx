@@ -272,7 +272,7 @@ function Chat() {
                     >
                       {line}
                     </Typography>
-                    {line_index !== text.split("\n").length - 1 && <br />}
+                    {/* {line_index !== text.split("\n").length - 1 && <br />} */}
                   </React.Fragment>
                 ))}
               </React.Fragment>
@@ -289,7 +289,7 @@ function Chat() {
                 >
                   <code>{matchedCodeBlocks[(index - 1) / 2]}</code>
                 </Typography>
-                {index !== message.text.split("\n").length - 1 && <br />}
+                {/* {index !== message.text.split("\n").length - 1 && <br />} */}
               </React.Fragment>              
             )
           ))}
