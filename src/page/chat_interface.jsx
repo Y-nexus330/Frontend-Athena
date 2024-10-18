@@ -44,7 +44,9 @@ function Chat() {
     usageCount, 
     increaseUsageCount, 
     setPlan, 
-    handleWalletConnect 
+    handleWalletConnect,
+    recentMessage,
+    setRecentMessage
   } = useGlobalContext();  
 
   const [balance, setBalance] = useState(0);
@@ -105,6 +107,8 @@ function Chat() {
         return;
       }
 
+      setRecentMessage(null);
+      
       const newUserMessage = {
         id: messages.length + 1,
         text: message,
@@ -302,6 +306,30 @@ function Chat() {
     );
   };
 
+  const showRecentMessage = () => {
+    const userMessage = {
+      id: 0,
+      text: recentMessage.prompt,
+      sender: "user",
+    }
+
+    const botData = JSON.parse(recentMessage.response)
+
+    const botMessage = {
+      id: 1,
+      text: botData.message ?? '',
+      times: botData.data.times ?? '',
+      prices: botData.data.prices ?? '',
+      ticker: botData.data.ticker ?? '',
+      sender: "bot",
+    }
+
+    const messageList = [userMessage, botMessage];
+    return messageList.map((message) => (
+      <Message key={message.id} message={message} />
+    ))    
+  }
+
   return (
     <Box sx={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
       <Box
@@ -343,9 +371,11 @@ function Chat() {
           }}>
             <Box sx={{ height: "100%", flexGrow: 1, overflowY: "auto", p: { xs: 1, sm: 2 } }}>
               <ScrollToBottom sx={{ overflowX: "hidden" }}>
-                {messages.map((message) => (
+                { !recentMessage && messages.map((message) => (
                   <Message key={message.id} message={message} />
-                ))}
+                ))} 
+
+                { recentMessage && showRecentMessage(recentMessage) }
 
                 {loading && (
                   <Box
@@ -389,8 +419,9 @@ function Chat() {
               </ScrollToBottom>
             </Box>
 
+            
             {/* Suggested Prompts */}
-            {!loading && showPrompts && (
+            { !recentMessage && !loading && showPrompts && (
               <Box
                 sx={{
                   p: { xs: 1, sm: 2 },

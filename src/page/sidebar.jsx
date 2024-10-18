@@ -1,4 +1,5 @@
-import React from "react";
+import axios from "axios";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Box,
   List,
@@ -25,7 +26,16 @@ import { useDarkMode } from "../context/DarkModeContext";
 
 const Sidebar = () => {
   const { darkMode, toggleDarkMode } = useDarkMode();
-  const { openPanel, setOpenPanel, sideBarOpen, setSideBarOpen } = useGlobalContext();
+  const { 
+    openPanel, 
+    setOpenPanel, 
+    sideBarOpen, 
+    setSideBarOpen, 
+    walletAddress,
+    recentMessage,
+    setRecentMessage
+
+  } = useGlobalContext();
 
   const [openSetting, setOpenSetting] = React.useState(false);
 
@@ -47,7 +57,47 @@ const Sidebar = () => {
 
   const switchDarkMode = () => {
     toggleDarkMode();
-  }   
+  }
+
+  const [recentQueries, setRecentQueries] = useState([]);
+
+  const initRef = useRef(false);
+
+  const fetchRecentQueries = async () => {
+    try {
+      const apiUrl = import.meta.env.VITE_API_URL;
+      const response = await axios.post(apiUrl + 'recent', { 
+        address: walletAddress
+      });
+      
+      if (response.data.success)
+        setRecentQueries(response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  useEffect(() => {
+    if (initRef.current || !walletAddress) return;
+
+    initRef.current = true;
+    fetchRecentQueries();
+  }, [walletAddress])
+
+  function capitalizeFirstLetter(string) {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+  }
+
+  const openRecentItem = (item)=> {
+    console.log(item);
+    setRecentMessage(item);
+    fetchRecentQueries();
+  }
+
+  const openChatPage = () => {
+    setRecentMessage(null);
+    fetchRecentQueries();
+  }
 
   const sidebarContent = (
     <Box
@@ -91,6 +141,7 @@ const Sidebar = () => {
         padding: { xs: 1, sm: 1, md: 1 }, // Responsive padding
       }}>
         <ListItem 
+          onClick={openChatPage}
           sx={{
             borderRadius: 1,
             px: { xs: 1, sm: 1, md: 2 }, // Responsive padding
@@ -145,7 +196,43 @@ const Sidebar = () => {
             />
           </ListItemIcon>
           <ListItemText primaryTypographyProps={{ fontSize: "1.2rem" }} primary="Portfolio Insights" />
-        </ListItem>
+        </ListItem>      
+        { recentQueries.length > 0 && 
+        <ListItem 
+          sx={{
+            marginTop: { xs: 2, sm: 4 },
+            borderRadius: 1,
+            px: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+            py: 0.5,
+            gap: "1rem",
+          }}
+        >
+          <ListItemText primaryTypographyProps={{ fontSize: "1.2rem" }} primary="Recent" />
+        </ListItem> }
+        { recentQueries.map((item, index) => { return (
+            <ListItem 
+              key={index}
+              onClick={() => openRecentItem(item)}
+              sx={{
+                borderRadius: 1,
+                px: { xs: 1, sm: 1, md: 2 }, // Responsive padding
+                py: 0.5,
+                margin: 0,
+                "&:hover": recentMessage && recentMessage.prompt === item.prompt ? {} : { backgroundColor: "#10131c", cursor: "pointer" },
+                textDecoration: recentMessage && recentMessage.prompt === item.prompt ? "underline" : "unset",
+                backgroundColor: recentMessage && recentMessage.prompt === item.prompt ? "#10131c" : "unset",
+                position: "relative",
+                zIndex: "10003",
+              }}
+            >
+              <ListItemText 
+                primaryTypographyProps={{ 
+                  fontSize: ".9rem"                  
+                }} 
+                primary={capitalizeFirstLetter(item.prompt)} 
+              />
+            </ListItem>
+          )})}
       </List>
       <List sx={{
           position: "relative",
