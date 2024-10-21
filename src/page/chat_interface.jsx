@@ -183,36 +183,38 @@ function Chat() {
   };
 
   const showTextLine = (text) => {
-    const regex = /-(.*?):/;
-    const match = text.match(regex);
-    console.log(match);
-
     const position = text.indexOf('-');
-    if (!position) {
+    console.log(position)
+
+    if (position === -1) {
       return <p>{text}</p>
     }
 
-    if (position === 0) {
-      return <p>{text}</p>
+    if (position === 0) {      
+      const regex = /-(.*?):/;
+      const match = text.match(regex);
+
+      if (!match) {
+        return <p>{text}</p>
+      }
+
+      const before = match.index === 0 ? '-' : text.slice(0, match.index);
+      const boldText = match[1];
+      const after = text.slice(match.index + match[0].length);
+
+      return (
+        <p>
+          {before}
+          <span style={{ fontWeight: "700" }}>{boldText}</span>
+          {after}
+        </p>
+      );
+
     } else if (position >= 2) {
       return <p>{text.trim().replace('-', '\t•')}</p>
     }
 
     return <p>{text}</p>
-
-    // }
-
-    // const before = match.index === 0 ? '-' : text.slice(0, match.index);
-    // const boldText = match[1]; // The text captured by the regex
-    // const after = text.slice(match.index + match[0].length);
-
-    // return (
-    //   <p>
-    //     {before}
-    //     <strong>{boldText}</strong>
-    //     {after}
-    //   </p>
-    // );
   }
 
   const Message = ({ message }) => {
