@@ -182,6 +182,39 @@ function Chat() {
     handleSend(suggestion); // Directly send the suggestion
   };
 
+  const showTextLine = (text) => {
+    const regex = /-(.*?):/;
+    const match = text.match(regex);
+    console.log(match);
+
+    const position = text.indexOf('-');
+    if (!position) {
+      return <p>{text}</p>
+    }
+
+    if (position === 0) {
+      return <p>{text}</p>
+    } else if (position >= 2) {
+      return <p>{text.trim().replace('-', '\t•')}</p>
+    }
+
+    return <p>{text}</p>
+
+    // }
+
+    // const before = match.index === 0 ? '-' : text.slice(0, match.index);
+    // const boldText = match[1]; // The text captured by the regex
+    // const after = text.slice(match.index + match[0].length);
+
+    // return (
+    //   <p>
+    //     {before}
+    //     <strong>{boldText}</strong>
+    //     {after}
+    //   </p>
+    // );
+  }
+
   const Message = ({ message }) => {
     const isBot = message.sender === "bot";
     const lines = message.text.split("\n");
@@ -238,31 +271,12 @@ function Chat() {
             whiteSpace: "pre-wrap"
           }}
         >
-          {/* {message.text.split("\n").map((line, index) => (
-            <React.Fragment key={index}>
-              <Typography
-                variant="body1"
-                component="span"
-                sx={{ 
-                  fontWeight: isBot ? "normal" : "500",
-                  color: darkMode ? "#C9D1EC" : "#0E0E0E",
-                  fontSize: "1rem"
-                }}
-              >
-                {line}
-              </Typography>
-              {index !== message.text.split("\n").length - 1 && <br />}
-            </React.Fragment>
-          ))} */}
-
           {message.text.split(codeBlockPattern).map((text, index) => (
             index % 2 === 0 ? (
-              <React.Fragment key={index}>
+              <Box key={index}>
                 {text.split("\n").map((line, line_index) => (
-                  <React.Fragment key={line_index}>
-                    <Typography
-                      variant="body1"
-                      component="pre"
+                  <Box key={line_index}>
+                    <Box
                       sx={{ 
                         fontWeight: isBot ? "normal" : "500",
                         color: darkMode ? "#C9D1EC" : "#0E0E0E",
@@ -271,14 +285,13 @@ function Chat() {
                         marginBottom: { xs: 0.5, sm: 1 }
                       }}
                     >
-                      {line}
-                    </Typography>
-                    {/* {line_index !== text.split("\n").length - 1 && <br />} */}
-                  </React.Fragment>
+                      { showTextLine(line) }
+                    </Box>                    
+                  </Box>
                 ))}
-              </React.Fragment>
+              </Box>
             ) : (
-              <React.Fragment key={index}>
+              <Box key={index}>
                 <Typography
                   variant="body1"
                   component="pre"
@@ -290,8 +303,7 @@ function Chat() {
                 >
                   <code>{matchedCodeBlocks[(index - 1) / 2]}</code>
                 </Typography>
-                {/* {index !== message.text.split("\n").length - 1 && <br />} */}
-              </React.Fragment>              
+              </Box>              
             )
           ))}
 
