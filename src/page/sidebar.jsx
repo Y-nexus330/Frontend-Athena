@@ -32,9 +32,10 @@ const Sidebar = () => {
     sideBarOpen, 
     setSideBarOpen, 
     walletAddress,
-    recentMessage,
-    setRecentMessage
-
+    recentSessionId,
+    setRecentSessionId,
+    recentQueries,
+    setRecentQueries
   } = useGlobalContext();
 
   const [openSetting, setOpenSetting] = React.useState(false);
@@ -59,9 +60,19 @@ const Sidebar = () => {
     toggleDarkMode();
   }
 
-  const [recentQueries, setRecentQueries] = useState([]);
-
   const initRef = useRef(false);
+
+  const groupByLoginId = (items) => {
+    return items.reduce((groups, item) => {
+      const login_id = item.login_id;
+      if (!groups[login_id]) {
+        groups[login_id] = [];
+      }
+
+      groups[login_id].push(item);
+      return groups;
+    }, {})
+  }
 
   const fetchRecentQueries = async () => {
     try {
@@ -70,8 +81,12 @@ const Sidebar = () => {
         address: walletAddress
       });
       
-      if (response.data.success)
-        setRecentQueries(response.data.data);
+      if (response.data.success) {
+        const data = response.data.data;
+        const grouped = groupByLoginId(data);
+
+        setRecentQueries(grouped);
+      }
     } catch (error) {
       console.error(error);
     }
@@ -88,13 +103,13 @@ const Sidebar = () => {
     return string.charAt(0).toUpperCase() + string.slice(1);
   }
 
-  const openRecentItem = (item)=> {
-    setRecentMessage(item);
+  const openRecentItem = (key)=> {
+    setRecentSessionId(key);
     // fetchRecentQueries();
   }
 
   const openChatPage = () => {
-    setRecentMessage(null);
+    setRecentSessionId(null);
     fetchRecentQueries();
   }
 
@@ -196,7 +211,7 @@ const Sidebar = () => {
           </ListItemIcon>
           <ListItemText primaryTypographyProps={{ fontSize: "1.2rem" }} primary="Portfolio Insights" />
         </ListItem>      
-        { recentQueries.length > 0 && 
+        { Object.keys(recentQueries).length > 0 && 
         <ListItem 
           sx={{
             marginTop: { xs: 2, sm: 4 },
@@ -208,18 +223,19 @@ const Sidebar = () => {
         >
           <ListItemText primaryTypographyProps={{ fontSize: "1.2rem" }} primary="Recent" />
         </ListItem> }
-        { recentQueries.map((item, index) => { return (
+        { Object.keys(recentQueries).map((key, index) => { 
+          return (
             <ListItem 
               key={index}
-              onClick={() => openRecentItem(item)}
+              onClick={() => openRecentItem(key)}
               sx={{
                 borderRadius: 1,
                 px: { xs: 1, sm: 1, md: 2 }, // Responsive padding
                 py: 0.5,
                 margin: 0,
-                "&:hover": recentMessage && recentMessage.prompt === item.prompt ? {} : { backgroundColor: "#10131c", cursor: "pointer" },
-                textDecoration: recentMessage && recentMessage.prompt === item.prompt ? "underline" : "unset",
-                backgroundColor: recentMessage && recentMessage.prompt === item.prompt ? "#10131c" : "unset",
+                "&:hover": recentSessionId && recentSessionId === key ? {} : { backgroundColor: "#10131c", cursor: "pointer" },
+                textDecoration: recentSessionId && recentSessionId === key ? "underline" : "unset",
+                backgroundColor: recentSessionId && recentSessionId === key ? "#10131c" : "unset",
                 position: "relative",
                 zIndex: "10003",
               }}
@@ -228,7 +244,7 @@ const Sidebar = () => {
                 primaryTypographyProps={{ 
                   fontSize: ".9rem"                  
                 }} 
-                primary={capitalizeFirstLetter(item.prompt)} 
+                primary={recentQueries[key].length ? capitalizeFirstLetter(recentQueries[key][0].prompt) : '...'} 
               />
             </ListItem>
           )})}

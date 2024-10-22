@@ -5,8 +5,8 @@ import  {
 
 import { getSubscribedPlan } from "../utils/helper";
 
-const checkUsageValidation = (count, wallet, balance) => {
-  if (!wallet) {
+const checkUsageValidation = (count, wallet, balance, sessionId) => {
+  if (!wallet || !sessionId) {
     return {
       success: false,
       error: {

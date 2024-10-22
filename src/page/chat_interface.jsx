@@ -45,8 +45,10 @@ function Chat() {
     increaseUsageCount, 
     setPlan, 
     handleWalletConnect,
-    recentMessage,
-    setRecentMessage
+    recentQueries,
+    recentSessionId,
+    setRecentSessionId,
+    sessionId
   } = useGlobalContext();  
 
   const [balance, setBalance] = useState(0);
@@ -99,7 +101,8 @@ function Chat() {
       const usageValidation = checkUsageValidation(
         usageCount, 
         walletAddress,
-        balance
+        balance,
+        sessionId
       );
 
       if (!usageValidation.success) {
@@ -107,7 +110,7 @@ function Chat() {
         return;
       }
 
-      setRecentMessage(null);
+      setRecentSessionId(null);
       
       const newUserMessage = {
         id: messages.length + 1,
@@ -126,6 +129,7 @@ function Chat() {
         const apiUrl = import.meta.env.VITE_API_URL;
         const response = await axios.post(apiUrl + 'message', {
           address: walletAddress,
+          login_id: sessionId,
           message: message,
         });
 
@@ -184,7 +188,6 @@ function Chat() {
 
   const showTextLine = (text) => {
     const position = text.indexOf('-');
-    console.log(position)
 
     if (position === -1) {
       return <p>{text}</p>
@@ -322,27 +325,34 @@ function Chat() {
   };
 
   const showRecentMessage = () => {
-    const userMessage = {
-      id: 0,
-      text: recentMessage.prompt,
-      sender: "user",
-    }
+    const data = recentQueries[recentSessionId];
+    let messageList = [];
 
-    const botData = JSON.parse(recentMessage.response)
+    data.map((item, index) => {
+      const userMessage = {
+        id: index * 2,
+        text: item.prompt,
+        sender: "user",
+      }
+  
+      const botData = JSON.parse(item.response)
+  
+      const botMessage = {
+        id: index * 2 + 1,
+        text: botData.message ?? '',
+        times: botData.data.times ?? '',
+        prices: botData.data.prices ?? '',
+        ticker: botData.data.ticker ?? '',
+        sender: "bot",
+      }
+  
+      messageList = [...messageList, userMessage, botMessage];
+    })
 
-    const botMessage = {
-      id: 1,
-      text: botData.message ?? '',
-      times: botData.data.times ?? '',
-      prices: botData.data.prices ?? '',
-      ticker: botData.data.ticker ?? '',
-      sender: "bot",
-    }
-
-    const messageList = [userMessage, botMessage];
     return messageList.map((message) => (
       <Message key={message.id} message={message} />
-    ))    
+    )) 
+     
   }
 
   return (
@@ -386,11 +396,11 @@ function Chat() {
           }}>
             <Box sx={{ height: "100%", flexGrow: 1, overflowY: "auto", p: { xs: 1, sm: 2 } }}>
               <ScrollToBottom sx={{ overflowX: "hidden" }}>
-                { !recentMessage && messages.map((message) => (
+                { !recentSessionId && messages.map((message) => (
                   <Message key={message.id} message={message} />
                 ))} 
 
-                { recentMessage && showRecentMessage(recentMessage) }
+                { recentSessionId && showRecentMessage(recentSessionId) }
 
                 {loading && (
                   <Box
@@ -436,7 +446,7 @@ function Chat() {
 
             
             {/* Suggested Prompts */}
-            { !recentMessage && !loading && showPrompts && (
+            { !recentSessionId && !loading && showPrompts && (
               <Box
                 sx={{
                   p: { xs: 1, sm: 2 },

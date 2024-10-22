@@ -26,7 +26,8 @@ export default function GlobalContextProvider(props) {
 	const [plan, setPlan] = useState(null);
 	const [newsData, setNewsData] = useState(null);
 	const [sessionId, setSessionId] = useState(null);
-	const [recentMessage, setRecentMessage] = useState(null);
+	const [recentSessionId, setRecentSessionId] = useState(null);
+	const [recentQueries, setRecentQueries] = useState([]);
 
 	const saveLogin = async (data) => {
 		try {
@@ -77,7 +78,8 @@ export default function GlobalContextProvider(props) {
 				sideBarOpen,
 				newsData,
 				sessionId,
-				recentMessage,
+				recentSessionId,
+				recentQueries,
 				setUsageCount,
 				handleWalletConnect,
 				setOpenPanel,
@@ -86,7 +88,8 @@ export default function GlobalContextProvider(props) {
 				setSideBarOpen,
 				setNewsData,
 				setSessionId,
-				setRecentMessage
+				setRecentSessionId,
+				setRecentQueries
 			}}
 		>
 			{children}
