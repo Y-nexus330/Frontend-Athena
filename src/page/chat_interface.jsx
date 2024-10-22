@@ -186,7 +186,13 @@ function Chat() {
     handleSend(suggestion); // Directly send the suggestion
   };
 
-  const showTextLine = (text) => {
+  const showTextLine = (line) => {
+    const text = line.trim();
+
+    if (text === '') {
+      return null
+    }
+
     const position = text.indexOf('-');
 
     if (position === -1) {
@@ -283,7 +289,7 @@ function Chat() {
                   <Box key={line_index}>
                     <Box
                       sx={{ 
-                        fontWeight: isBot ? "normal" : "500",
+                        fontWeight: isBot ? "normal" : "700",
                         color: darkMode ? "#C9D1EC" : "#0E0E0E",
                         fontSize: "1rem",
                         textWrap: "pretty",
