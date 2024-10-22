@@ -219,7 +219,7 @@ function Chat() {
         </p>
       );
 
-    } else if (position >= 2 && position < 6) {
+    } else if (position >= 2 && text.indexOf('-') === 0) {
       return <p>{text.trim().replace('-', '\t•')}</p>
     }
 
