@@ -171,7 +171,7 @@ const Sidebar = () => {
               style={{ width: "20px", height: "20px" }}
             />
           </ListItemIcon>
-          <ListItemText primaryTypographyProps={{ fontSize: "1.2rem", fontWeight: "700" }} primary="Chat" />
+          <ListItemText primaryTypographyProps={{ fontSize: "1.1rem", fontWeight: "500" }} primary="Chat" />
         </ListItem>
         <ListItem 
           onClick={openNewsMesh}
@@ -190,7 +190,7 @@ const Sidebar = () => {
               style={{ width: "20px", height: "20px" }}
             />
           </ListItemIcon>
-          <ListItemText primaryTypographyProps={{ fontSize: "1.2rem", fontWeight: "700" }} primary="News Meash" />
+          <ListItemText primaryTypographyProps={{ fontSize: "1.1rem", fontWeight: "500" }} primary="News Meash" />
         </ListItem>
         <ListItem 
           onClick={openPortfolio}
@@ -209,7 +209,7 @@ const Sidebar = () => {
               style={{ width: "20px", height: "20px" }}
             />
           </ListItemIcon>
-          <ListItemText primaryTypographyProps={{ fontSize: "1.2rem", fontWeight: "700" }} primary="Portfolio Insights" />
+          <ListItemText primaryTypographyProps={{ fontSize: "1.1rem", fontWeight: "500" }} primary="Portfolio Insights" />
         </ListItem>      
         { Object.keys(recentQueries).length > 0 && 
         <ListItem 
@@ -221,7 +221,7 @@ const Sidebar = () => {
             gap: "1rem",
           }}
         >
-          <ListItemText primaryTypographyProps={{ fontSize: "1.2rem", fontWeight: "700" }} primary="Recent" />
+          <ListItemText primaryTypographyProps={{ fontSize: "1.2rem", fontWeight: "500" }} primary="Recent" />
         </ListItem> }
         { Object.keys(recentQueries).reverse().map((key, index) => { 
           return (
@@ -243,7 +243,6 @@ const Sidebar = () => {
               <ListItemText 
                 primaryTypographyProps={{ 
                   fontSize: "1rem",                  
-                  fontWeight: "700"
                 }} 
                 primary={recentQueries[key].length ? capitalizeFirstLetter(recentQueries[key][0].prompt) : '...'} 
               />
