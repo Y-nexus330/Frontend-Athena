@@ -223,7 +223,7 @@ const Sidebar = () => {
         >
           <ListItemText primaryTypographyProps={{ fontSize: "1.2rem" }} primary="Recent" />
         </ListItem> }
-        { Object.keys(recentQueries).map((key, index) => { 
+        { Object.keys(recentQueries).reverse().map((key, index) => { 
           return (
             <ListItem 
               key={index}
