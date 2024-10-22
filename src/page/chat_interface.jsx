@@ -186,8 +186,8 @@ function Chat() {
     handleSend(suggestion); // Directly send the suggestion
   };
 
-  const showTextLine = (line) => {
-    const text = line.trim();
+  const showTextLine = (text) => {
+    const line = text.trim();
 
     if (text === '') {
       return null
