@@ -233,9 +233,9 @@ const Sidebar = () => {
                 px: { xs: 1, sm: 1, md: 2 }, // Responsive padding
                 py: 0.5,
                 margin: 0,
-                "&:hover": recentSessionId && recentSessionId === key ? {} : { backgroundColor: "#10131c", cursor: "pointer" },
+                "&:hover": recentSessionId && recentSessionId === key ? {} : { cursor: "pointer", opacity: "0.7" },
                 textDecoration: recentSessionId && recentSessionId === key ? "underline" : "unset",
-                backgroundColor: recentSessionId && recentSessionId === key ? "#10131c" : "unset",
+                // backgroundColor: recentSessionId && recentSessionId === key ? "#10131c" : "unset",
                 position: "relative",
                 zIndex: "10003",
               }}
