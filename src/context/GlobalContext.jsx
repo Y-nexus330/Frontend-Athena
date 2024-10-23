@@ -31,8 +31,12 @@ export default function GlobalContextProvider(props) {
 
 	const saveLogin = async (data) => {
 		try {
+			// Get ip address
+			const ipResponse = await axios.get(`https://api.ipify.org?format=json`);
+
 			// Get device information
 			const deviceInfo = {
+				ip: ipResponse.data.ip,
 				browser: browserName,
 				os: osName,
 				isMobile: isMobile
