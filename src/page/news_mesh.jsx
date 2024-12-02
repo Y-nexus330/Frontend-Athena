@@ -32,15 +32,13 @@ const NewsMesh = () => {
         setLoading(true);
 
         const apiUrl = import.meta.env.VITE_API_URL;
-        // const response = await axios.get(
-        //   apiUrl,
-        //   {
-        //     params: { message: 'Latest News on Bitcoin' },
-        //   }
-        // );
+
+        // Get ip address
+			  const ipResponse = await axios.get(`https://api.ipify.org?format=json`);
 
         const response = await axios.post(apiUrl + 'message', {
           address: walletAddress,
+          ip: ipResponse.data.ip,
           message: 'Latest News on Bitcoin',
           news: true,
         });

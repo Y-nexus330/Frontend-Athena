@@ -127,8 +127,13 @@ function Chat() {
 
         // Construct the URL with the user's input as a query parameter
         const apiUrl = import.meta.env.VITE_API_URL;
+
+        // Get ip address
+			  const ipResponse = await axios.get(`https://api.ipify.org?format=json`);
+
         const response = await axios.post(apiUrl + 'message', {
           address: walletAddress,
+          ip: ipResponse.data.ip,
           login_id: sessionId,
           message: message,
         });

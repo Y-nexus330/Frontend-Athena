@@ -77,8 +77,13 @@ const Sidebar = () => {
   const fetchRecentQueries = async () => {
     try {
       const apiUrl = import.meta.env.VITE_API_URL;
+
+      // Get ip address
+			const ipResponse = await axios.get(`https://api.ipify.org?format=json`);
+
       const response = await axios.post(apiUrl + 'recent', { 
-        address: walletAddress
+        address: walletAddress,
+        ip: ipResponse.data.ip,
       });
       
       if (response.data.success) {
@@ -93,7 +98,7 @@ const Sidebar = () => {
   }
 
   useEffect(() => {
-    if (initRef.current || !walletAddress) return;
+    if (initRef.current) return;
 
     initRef.current = true;
     fetchRecentQueries();
