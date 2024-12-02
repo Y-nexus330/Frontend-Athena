@@ -98,7 +98,7 @@ const Sidebar = () => {
   }
 
   useEffect(() => {
-    if (initRef.current) return;
+    if (initRef.current || !walletAddress) return;
 
     initRef.current = true;
     fetchRecentQueries();
